@@ -1,0 +1,157 @@
+# Privacy Policy — Kastl
+
+**Effective Date:** December 1, 2026  
+**App Name:** Kastl (macOS, iOS, iPadOS, tvOS)  
+**Developer:** Oleksandr Chernysh  
+**Contact:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)  
+**Repository:** [https://github.com/MajorBobAUT/KastlTV](https://github.com/MajorBobAUT/KastlTV)
+
+---
+
+## 1. Overview & Data Not Collected by the Developer
+
+Kastl is designed with privacy first. **The app sends no personal data to the developer.**
+
+- Kastl has **no developer-operated backend servers**.
+- Kastl contains **no analytics SDKs**, **no third-party crash-reporting SDKs**, **no advertising networks**, and **no cross-app or cross-site tracking** (`NSPrivacyTracking = false`).
+- Kastl does not require you to create an account with the developer.
+- Kastl's privacy manifest (`PrivacyInfo.xcprivacy`) declares no collected data types.
+- If you contact the developer yourself (email or a GitHub issue), the developer receives what you send, for example your email address or GitHub name and the text of your message, and uses it to answer and to fix problems. GitHub's own privacy statement applies to issues.
+
+If you have opted in to share crash reports or diagnostics with developers through your Apple device's system privacy settings, Apple may provide anonymized crash logs via App Store Connect / Xcode Organizer. No third-party crash SDK is embedded in Kastl.
+
+---
+
+## 2. Local On-Device Storage & Apple Keychain
+
+Playback state and app configuration are stored on your device:
+
+- **On-device files, database & preferences:** Watch history, Continue Watching progress, favorites, profiles, custom shelves, channel lists, EPG data, artwork/metadata caches, playback settings, and offline downloads.
+- **Error log:** A short log of recent errors, with logins and tokens in addresses masked where Kastl recognizes them (*Settings → Storage & Backup → Diagnostics*, where you can read and clear it). Kastl does not send it anywhere.
+- **Apple Keychain:** Server passwords and access tokens, M3U playlist and guide addresses, API keys, and Trakt/Simkl sign-in tokens. The Keychain also holds what Kastl needs to continue or show a download (original addresses, private request headers, resume data) and to repeat a speed test; those entries are never synced.
+
+**Not every credential is kept only in the Keychain.** Many media addresses contain a login or access token, and some of Kastl's local files store such addresses without encryption of their own. This includes the channel list and saved IPTV titles in the database (for example Xtream or M3U stream addresses), Kastl channels (stream and artwork addresses, including the server token for Plex, Jellyfin, or Emby), cached home rows (also with server tokens), and a login that you type directly into a server address. The saved Plex, Jellyfin, and Emby titles of your library are stored in the database without the server token; when updating from an earlier version, Kastl removes the tokens already stored there. The operating system's download service also keeps its own record of running downloads. These files are protected by your device's own security and may be part of your device backups.
+
+---
+
+## 3. iCloud Sync, iCloud Keychain & Backup Files
+
+Everything in this section uses your own private Apple account. The developer has no access to it. Apple's [Privacy Policy](https://www.apple.com/legal/privacy/) applies.
+
+### iCloud sync and iCloud backup
+
+- **When it is active:** When iCloud is available to Kastl, sync is **on until you turn it off** (*Settings → Storage & Backup → Sync with iCloud*). Turning it off stops further syncing; it does not delete what is already in iCloud. *Sync to iCloud → Upload* additionally saves a backup file to iCloud Drive when you use it (Mac, iPhone, iPad).
+- **What it contains:** Settings; source names, server addresses, and user names; profiles; home rows; watch progress, watched history, watchlist, and favorites with basic title details; channel folders, favorite channels, and Kastl channels; and the name of the device and a random identifier of the installation that wrote the data. It uses Apple's iCloud Key-Value Store (`NSUbiquitousKeyValueStore`) and, on Mac, iPhone, and iPad, the private iCloud Drive container `iCloud.com.oleksandrchernysh.kastl` (Apple TV has no iCloud Drive).
+- **What is left out:** Passwords, access tokens, API keys, OAuth tokens, M3U playlist and guide addresses, IPTV movie and episode playback addresses, and logins written into addresses as `user:password@` or as common login or token parameters. Detection is based on these forms; a secret placed elsewhere in a server or image address is not recognized.
+- **On another device:** Where a password or playlist address is missing, Kastl asks you to enter it again, unless it arrives through iCloud Keychain.
+- **Data from earlier versions:** Earlier versions could write M3U addresses and server tokens to iCloud. An updated device replaces the synced copies when it next syncs. A backup file uploaded earlier keeps its content until you upload again or delete it, and a device still running an earlier version can upload such data again.
+
+### iCloud Keychain (separate switch, off by default)
+
+- On Mac, iPhone, and iPad, *Settings → Storage & Backup → Sync passwords and keys with iCloud Keychain* stores server passwords and tokens, M3U addresses, API keys, and account sign-ins in your iCloud Keychain. It is **off unless you turn it on**. While it is off, new and changed values are stored on the device only. Apple TV does not write to iCloud Keychain.
+- Earlier versions synced these values automatically. Updating Kastl deletes nothing: existing iCloud Keychain entries remain, and Kastl can still read them and keeps a copy on the device.
+- Turning the switch off removes nothing from iCloud Keychain. When you yourself remove a source or an API key, or disconnect your only connected account, its iCloud Keychain entry is deleted too, on all your devices. Trakt and Simkl sign-ins share one entry: with the switch off, disconnecting just one of two connected accounts changes this device only.
+
+### Backup files
+
+A configuration file you export leaves out credentials unless you choose **Include credentials (unencrypted)**. With that option, passwords, tokens, keys, and playlist addresses are readable by anyone who has the file.
+
+---
+
+## 4. User-Configured Media Sources
+
+Kastl is a client application for media sources that you choose to connect, including:
+
+- **Plex**, **Jellyfin**, and **Emby** media servers
+- **WebDAV** shares (e.g., NAS devices)
+- **Xtream Codes** panels and **M3U / IPTV** playlists
+
+Your device connects **directly** to the servers and addresses you configure; channel logos, artwork, guides, and trailers are loaded from the addresses those sources supply. Some addresses use unencrypted HTTP. Kastl does not proxy your traffic through any developer server. These sources receive the login you enter for them, what you request and play, your IP address, and an app identification such as `Kastl/1.0 (iOS)` (for IPTV you can choose a different User-Agent). Your relationship with any media server or IPTV provider is governed by that service's own privacy practices.
+
+- **What Plex, Jellyfin, and Emby servers receive:** your sign-in credentials or token, what you request and play (including playback progress), the app name, version, and platform, a random identifier for this installation, and a device name. On a Mac this is the **computer name**; on iPhone, iPad, and Apple TV only the **device type**.
+- **Plex sign-in:** Signing in to Plex contacts **plex.tv** (including `clients.plex.tv`) with the same app, installation, and device information, and retrieves the list of your servers. You approve the sign-in in your browser (`app.plex.tv`) or by entering a code at `plex.tv/link`. Privacy Policy: [https://www.plex.tv/about/privacy-legal/](https://www.plex.tv/about/privacy-legal/)
+- **Offline downloads** are available only from Plex, Jellyfin, Emby, and WebDAV. IPTV content (M3U/Xtream) can only be streamed. Files saved by earlier versions stay on your device.
+
+---
+
+## 5. Other Third-Party Services
+
+Your device communicates **directly over HTTPS** with the services below. As with any internet connection, each service receives your IP address.
+
+- **The Movie Database (TMDB):** Posters, backdrops, descriptions, cast information, trailers, and discovery rows, when a TMDB key is available. TMDB receives the key, your metadata language, what you search for in Kastl, and the titles, years, or IDs of movies and shows to be looked up, including titles from your own sources.  
+  *This product uses the TMDB API but is not endorsed or certified by TMDB.*  
+  Privacy Policy: [https://www.themoviedb.org/privacy-policy](https://www.themoviedb.org/privacy-policy)
+- **OMDb (Open Movie Database):** Optionally used to fetch episode ratings, when an OMDb key is available. OMDb receives the key, the IMDb ID of the show, and the season number.  
+  Website: [https://www.omdbapi.com/](https://www.omdbapi.com/) — Terms of Use: [https://www.omdbapi.com/legal.htm](https://www.omdbapi.com/legal.htm) (we found no separate privacy policy)
+- **Trakt** and **Simkl:** Optional, with your own account. Once you connect one, Kastl sends it what you play with the playback progress (scrobbling) and what you mark as watched or unwatched, identified by title IDs (and, for movies, title and year). Trakt additionally receives changes to your watchlist, and Kastl imports your watched history and paused playback from Trakt. They appear in the app only when a corresponding key is available.  
+  Privacy Policies: [https://trakt.tv/privacy](https://trakt.tv/privacy), [https://simkl.com/about/policies/privacy/](https://simkl.com/about/policies/privacy/)
+- **IntroDB (`api.introdb.app`):** Intro, recap, and credits times. **Off by default** (*Settings → Player → IntroDB*). Only when you turn it on, Kastl sends the IMDb ID of the movie or show you play, with season and episode number.  
+  Terms: [https://introdb.app/docs/terms](https://introdb.app/docs/terms) (we found no published privacy policy as of December 1, 2026)
+- **Cloudflare speed test (`speed.cloudflare.com`):** Only when you run the speed test, Kastl downloads test data from Cloudflare. The same test also downloads part of a recently played stream from your own server, if there is one.  
+  Privacy Policy: [https://www.cloudflare.com/privacypolicy/](https://www.cloudflare.com/privacypolicy/)
+- **YouTube trailers:** Only when you open a YouTube trailer. On Mac, iPhone, and iPad it plays in an embedded player from `youtube-nocookie.com`; on Apple TV it opens the YouTube app. Google receives the video request and may process further data under its policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+- **Apple sample video (`devstreaming-cdn.apple.com`):** Only when you play the sample.
+
+The developer does not receive or store data transmitted between your device and these services.
+
+---
+
+## 6. Apple TV Local Network Configuration Transfer
+
+On Apple TV (tvOS), Kastl includes an optional backup/configuration transfer tool (*Settings → Storage & Backup → Receive from iPhone or computer*):
+
+- It starts a temporary local-network-only HTTP upload endpoint exclusively while that screen is open.
+- Access is protected by a rotating **6-digit PIN** displayed on the Apple TV screen. After 5 wrong codes a new PIN is generated; after 3 used-up PINs (15 failed attempts) receiving ends.
+- The transfer stays on your local network (LAN) and does not reach any external server. It is not encrypted, so use it only on a network you trust.
+
+---
+
+## 7. Data Deletion & Your Rights
+
+All app data resides on your device or in your private Apple account, so you control it:
+
+- **Clear Caches & Downloads:** Clear metadata/image caches in **Kastl → Settings**; delete offline downloads in Kastl's Downloads screen (or in Finder at `~/Downloads/Kastl` on macOS, or the **Files** app on iOS/iPadOS).
+- **Remove Sources & Profiles:** Delete individual media sources, profiles, or watch history inside Kastl.
+- **Data held by third parties:** For data in a Plex, Jellyfin, Emby, Trakt, Simkl, or other account or server, use that service or ask its operator.
+- **Disconnect Optional Services:** Disconnect **Trakt** or **Simkl** and remove API keys in **Kastl → Settings**.
+- **iCloud:** Turn off iCloud sync in **Kastl → Settings**; remove Kastl's iCloud data in your device's **Settings → Apple Account → iCloud**.
+- **Deleting the App:** Deleting Kastl removes its local app data. Data in iCloud, Keychain entries, and files in `~/Downloads/Kastl` on a Mac can remain. To remove Keychain entries, remove your sources, keys, and accounts in Kastl first.
+
+---
+
+## 8. Children's Privacy
+
+The app sends no personal data to the developer, so the developer does not knowingly collect personal information from children under the age of 13 (or the applicable age of digital consent in your jurisdiction) through the app.
+
+---
+
+## 9. Changes to This Privacy Policy
+
+This Privacy Policy may be updated from time to time to reflect changes in Kastl or applicable legal requirements. Any updates will be published at this URL with a revised **Effective Date**.
+
+---
+
+## 10. Contact
+
+If you have questions or requests regarding privacy, please contact:
+
+- **Developer:** Oleksandr Chernysh
+- **Email:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)
+- **GitHub:** [https://github.com/MajorBobAUT/KastlTV/issues](https://github.com/MajorBobAUT/KastlTV/issues)
+
+---
+
+## Datenschutzhinweis (Kurzfassung auf Deutsch)
+
+**Gültig ab:** 1. Dezember 2026  
+**App:** Kastl (macOS, iOS, iPadOS, tvOS) — **Entwickler:** Oleksandr Chernysh ([sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com))
+
+- **Keine Datenerhebung durch den Entwickler:** Kastl betreibt keine eigenen Server und enthält weder Analytics- noch Werbe- oder Tracking-SDKs (`NSPrivacyTracking = false`). Die App sendet keine personenbezogenen Daten an den Entwickler. Wenn du ihm selbst schreibst (E-Mail oder GitHub-Issue), erhält er, was du sendest, und nutzt es zum Antworten und zur Fehlerbehebung.
+- **Lokale Speicherung & Schlüsselbund (Keychain):** Wiedergabeverlauf, Profile, Einstellungen, Senderlisten, Caches und Offline-Downloads liegen auf deinem Gerät. Server-Passwörter und -Tokens, M3U-Playlist- und EPG-Adressen, API-Schlüssel und Trakt/Simkl-Anmeldungen liegen im Schlüsselbund. **Nicht jedes Zugangsdatum liegt ausschließlich im Schlüsselbund:** Einige lokale Dateien der App speichern Medien-Adressen ohne eigene Verschlüsselung, und diese können Logins oder Tokens enthalten: Senderliste und gemerkte IPTV-Titel in der Datenbank (Xtream/M3U), Kastl-Kanäle (bei Plex/Jellyfin/Emby samt Server-Token), zwischengespeicherte Startseiten-Reihen (ebenfalls mit Server-Token) und ein in die Server-Adresse eingetippter Login. Außerdem führt Kastl lokal ein kurzes Fehlerprotokoll, in dem erkannte Logins und Tokens maskiert sind. Die gemerkten Plex-, Jellyfin- und Emby-Titel der Bibliothek liegen ohne Server-Token in der Datenbank; beim Update entfernt Kastl dort bereits gespeicherte Tokens. Auch der Download-Dienst des Betriebssystems führt eigene Daten zu laufenden Downloads. Diese Dateien können Teil deiner Geräte-Backups sein.
+- **iCloud-Sync und iCloud-Backup:** Ist iCloud verfügbar, ist der Sync **eingeschaltet, bis du ihn ausschaltest**. Er enthält Einstellungen, Quellen (Name, Server-Adresse, Benutzername), Profile, Reihen, Wiedergabestände, Listen, Kanalordner, Favoriten-Sender, Kastl-Kanäle sowie Gerätenamen und eine zufällige Installationskennung. Ausschalten stoppt den weiteren Abgleich, löscht aber nichts in iCloud. Nicht enthalten sind Passwörter, Tokens, API-Schlüssel, M3U-Adressen, IPTV-Wiedergabeadressen sowie Logins in der Form `benutzer:passwort@` oder als übliche Login-/Token-Parameter; Geheimnisse an anderer Stelle einer Server- oder Bildadresse werden nicht erkannt. Backup-Dateien früherer Versionen in iCloud behalten ihren Inhalt, bis du neu hochlädst oder sie löschst.
+- **iCloud-Schlüsselbund (eigener Schalter, standardmäßig AUS; Mac, iPhone, iPad):** Nur wenn du ihn einschaltest, werden Passwörter, Tokens, M3U-Adressen, API-Schlüssel und Anmeldungen im iCloud-Schlüsselbund gespeichert. Bereits früher synchronisierte Einträge bleiben erhalten und lesbar. Ausschalten löscht nichts; entfernst du selbst eine Quelle oder einen API-Schlüssel oder trennst dein einziges verbundenes Konto, wird der Eintrag auf allen Geräten gelöscht (Trakt und Simkl teilen sich einen Eintrag: bei ausgeschaltetem Schalter wirkt das Trennen nur eines von zwei Konten nur auf diesem Gerät).
+- **Backup-Dateien:** Exporte enthalten Zugangsdaten nur, wenn du das ausdrücklich wählst (dann unverschlüsselt).
+- **Eigene Medienquellen:** Dein Gerät verbindet sich direkt mit deinen Servern. Plex, Jellyfin und Emby erhalten Anmeldung/Token, deine Anfragen und den Wiedergabestand, App-Name/-Version/Plattform, eine zufällige Installationskennung und einen Gerätenamen (Mac: Computername; iPhone, iPad, Apple TV: nur der Gerätetyp). Die Plex-Anmeldung läuft über **plex.tv**. Alle Quellen erhalten deine dort eingegebenen Zugangsdaten, deine Anfragen, deine IP-Adresse und eine App-Kennung. Offline-Downloads gibt es nur von Plex, Jellyfin, Emby und WebDAV; IPTV wird nur gestreamt.
+- **Weitere Dienste** (direkt per HTTPS, sie sehen deine IP-Adresse): TMDB (erhält Schlüssel, Sprache, deine Suchbegriffe und nachzuschlagende Titel bzw. IDs, auch aus deinen Quellen) und OMDb (IMDb-ID, Staffel) für Metadaten; Trakt/Simkl optional (nur sichtbar, wenn ein Schlüssel vorliegt; erhalten nach dem Verbinden Wiedergabestand und Gesehen-Markierungen, Trakt auch die Merkliste); **IntroDB** (`api.introdb.app`) nur nach Einschalten – übermittelt IMDb-ID, Staffel und Folge; **Cloudflare-Speedtest** (`speed.cloudflare.com`) nur, wenn du den Test startest; **YouTube-Trailer** nur, wenn du einen öffnest (`youtube-nocookie.com`, auf Apple TV die YouTube-App). *Dieses Produkt nutzt die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.*
+- **Apple-TV-Transfer im lokalen Netzwerk:** Läuft nur im LAN, nur solange der Bildschirm geöffnet ist, unverschlüsselt und durch eine rotierende 6-stellige PIN geschützt (nach 5 falschen Codes neue PIN; nach 3 verbrauchten PINs, also 15 Fehlversuchen, endet der Empfang).
+- **Löschung & Rechte:** Caches, Downloads, Quellen, Profile und Konten entfernst du in der App; iCloud-Daten in den Geräteeinstellungen. Beim Löschen der App können iCloud-Daten, Schlüsselbund-Einträge und am Mac die Dateien in `~/Downloads/Kastl` bestehen bleiben. Bei Fragen wende dich an [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com).
