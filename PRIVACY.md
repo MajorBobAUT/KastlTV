@@ -3,7 +3,7 @@
 **Effective Date:** December 1, 2026  
 **App Name:** Kastl (macOS, iOS, iPadOS, tvOS)  
 **Developer:** Oleksandr Chernysh  
-**Contact:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)  
+**Contact:** [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com)  
 **Repository:** [https://github.com/MajorBobAUT/KastlTV](https://github.com/MajorBobAUT/KastlTV)
 
 ---
@@ -136,7 +136,7 @@ This Privacy Policy may be updated from time to time to reflect changes in Kastl
 If you have questions or requests regarding privacy, please contact:
 
 - **Developer:** Oleksandr Chernysh
-- **Email:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)
+- **Email:** [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com)
 - **GitHub:** [https://github.com/MajorBobAUT/KastlTV/issues](https://github.com/MajorBobAUT/KastlTV/issues)
 
 ---
@@ -144,7 +144,7 @@ If you have questions or requests regarding privacy, please contact:
 ## Datenschutzhinweis (Kurzfassung auf Deutsch)
 
 **Gültig ab:** 1. Dezember 2026  
-**App:** Kastl (macOS, iOS, iPadOS, tvOS) — **Entwickler:** Oleksandr Chernysh ([sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com))
+**App:** Kastl (macOS, iOS, iPadOS, tvOS) — **Entwickler:** Oleksandr Chernysh ([majorbobdev@gmail.com](mailto:majorbobdev@gmail.com))
 
 - **Keine Datenerhebung durch den Entwickler:** Kastl betreibt keine eigenen Server und enthält weder Analytics- noch Werbe- oder Tracking-SDKs (`NSPrivacyTracking = false`). Die App sendet keine personenbezogenen Daten an den Entwickler. Wenn du ihm selbst schreibst (E-Mail oder GitHub-Issue), erhält er, was du sendest, und nutzt es zum Antworten und zur Fehlerbehebung.
 - **Lokale Speicherung & Schlüsselbund (Keychain):** Wiedergabeverlauf, Profile, Einstellungen, Senderlisten, Caches und Offline-Downloads liegen auf deinem Gerät. Server-Passwörter und -Tokens, M3U-Playlist- und EPG-Adressen, API-Schlüssel und Trakt/Simkl-Anmeldungen liegen im Schlüsselbund. **Nicht jedes Zugangsdatum liegt ausschließlich im Schlüsselbund:** Einige lokale Dateien der App speichern Medien-Adressen ohne eigene Verschlüsselung, und diese können Logins oder Tokens enthalten: Senderliste und gemerkte IPTV-Titel in der Datenbank (Xtream/M3U), Kastl-Kanäle (bei Plex/Jellyfin/Emby samt Server-Token), zwischengespeicherte Startseiten-Reihen (ebenfalls mit Server-Token) und ein in die Server-Adresse eingetippter Login. Außerdem führt Kastl lokal ein kurzes Fehlerprotokoll, in dem erkannte Logins und Tokens maskiert sind. Die gemerkten Plex-, Jellyfin- und Emby-Titel der Bibliothek liegen ohne Server-Token in der Datenbank; beim Update entfernt Kastl dort bereits gespeicherte Tokens. Auch der Download-Dienst des Betriebssystems führt eigene Daten zu laufenden Downloads. Diese Dateien können Teil deiner Geräte-Backups sein.
@@ -154,4 +154,4 @@ If you have questions or requests regarding privacy, please contact:
 - **Eigene Medienquellen:** Dein Gerät verbindet sich direkt mit deinen Servern. Plex, Jellyfin und Emby erhalten Anmeldung/Token, deine Anfragen und den Wiedergabestand, App-Name/-Version/Plattform, eine zufällige Installationskennung und einen Gerätenamen (Mac: Computername; iPhone, iPad, Apple TV: nur der Gerätetyp). Die Plex-Anmeldung läuft über **plex.tv**. Alle Quellen erhalten deine dort eingegebenen Zugangsdaten, deine Anfragen, deine IP-Adresse und eine App-Kennung. Offline-Downloads gibt es nur von Plex, Jellyfin, Emby und WebDAV; IPTV wird nur gestreamt.
 - **Weitere Dienste** (direkt per HTTPS, sie sehen deine IP-Adresse): TMDB (erhält Schlüssel, Sprache, deine Suchbegriffe und nachzuschlagende Titel bzw. IDs, auch aus deinen Quellen) und OMDb (IMDb-ID, Staffel) für Metadaten; Trakt/Simkl optional (nur sichtbar, wenn ein Schlüssel vorliegt; erhalten nach dem Verbinden Wiedergabestand und Gesehen-Markierungen, Trakt auch die Merkliste); **IntroDB** (`api.introdb.app`) nur nach Einschalten – übermittelt IMDb-ID, Staffel und Folge; **Cloudflare-Speedtest** (`speed.cloudflare.com`) nur, wenn du den Test startest; **YouTube-Trailer** nur, wenn du einen öffnest (`youtube-nocookie.com`, auf Apple TV die YouTube-App). *Dieses Produkt nutzt die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.*
 - **Apple-TV-Transfer im lokalen Netzwerk:** Läuft nur im LAN, nur solange der Bildschirm geöffnet ist, unverschlüsselt und durch eine rotierende 6-stellige PIN geschützt (nach 5 falschen Codes neue PIN; nach 3 verbrauchten PINs, also 15 Fehlversuchen, endet der Empfang).
-- **Löschung & Rechte:** Caches, Downloads, Quellen, Profile und Konten entfernst du in der App; iCloud-Daten in den Geräteeinstellungen. Beim Löschen der App können iCloud-Daten, Schlüsselbund-Einträge und am Mac die Dateien in `~/Downloads/Kastl` bestehen bleiben. Bei Fragen wende dich an [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com).
+- **Löschung & Rechte:** Caches, Downloads, Quellen, Profile und Konten entfernst du in der App; iCloud-Daten in den Geräteeinstellungen. Beim Löschen der App können iCloud-Daten, Schlüsselbund-Einträge und am Mac die Dateien in `~/Downloads/Kastl` bestehen bleiben. Bei Fragen wende dich an [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com).

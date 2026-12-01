@@ -3,7 +3,7 @@
 **Effective Date:** December 1, 2026  
 **App Name:** Kastl (macOS, iOS, iPadOS, tvOS)  
 **Developer:** Oleksandr Chernysh  
-**Contact:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)
+**Contact:** [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com)
 
 By downloading, installing, or using **Kastl**, you agree to these Terms of Use.
 
@@ -77,5 +77,5 @@ These Terms of Use may be updated periodically. Updates take effect when publish
 
 Questions about these Terms of Use may be sent to:
 
-- **Email:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)
+- **Email:** [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com)
 - **GitHub:** [https://github.com/MajorBobAUT/KastlTV](https://github.com/MajorBobAUT/KastlTV)

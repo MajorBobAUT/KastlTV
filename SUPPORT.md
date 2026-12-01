@@ -8,7 +8,7 @@ Need help with **Kastl** on macOS, iOS, iPadOS, or tvOS? You're in the right pla
 
 ## Contact Support
 
-- **Email:** [sascha.chernysh@gmail.com](mailto:sascha.chernysh@gmail.com)
+- **Email:** [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com)
 - **Bug Reports & Feature Requests:** [GitHub Issues](https://github.com/MajorBobAUT/KastlTV/issues)
 
 When reporting an issue, please include:
