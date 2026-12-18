@@ -79,6 +79,8 @@ Your device connects **directly** to the servers and addresses you configure; ch
 
 Your device communicates **directly over HTTPS** with the services below. As with any internet connection, each service receives your IP address.
 
+Kastl contains no API keys of its own for TMDB, OMDb, Trakt, or Simkl: these services work only with keys that you enter yourself in *Settings*, and then under your own account with them.
+
 - **The Movie Database (TMDB):** Posters, backdrops, descriptions, cast information, trailers, and discovery rows, when a TMDB key is available. TMDB receives the key, your metadata language, what you search for in Kastl, and the titles, years, or IDs of movies and shows to be looked up, including titles from your own sources.  
   *This product uses the TMDB API but is not endorsed or certified by TMDB.*  
   Privacy Policy: [https://www.themoviedb.org/privacy-policy](https://www.themoviedb.org/privacy-policy)
@@ -90,7 +92,7 @@ Your device communicates **directly over HTTPS** with the services below. As wit
   Terms: [https://introdb.app/docs/terms](https://introdb.app/docs/terms) (we found no published privacy policy as of December 1, 2026)
 - **Cloudflare speed test (`speed.cloudflare.com`):** Only when you run the speed test, Kastl downloads test data from Cloudflare. The same test also downloads part of a recently played stream from your own server, if there is one.  
   Privacy Policy: [https://www.cloudflare.com/privacypolicy/](https://www.cloudflare.com/privacypolicy/)
-- **YouTube trailers:** Only when you open a YouTube trailer. On Mac, iPhone, and iPad it plays in an embedded player from `youtube-nocookie.com`; on Apple TV it opens the YouTube app. Google receives the video request and may process further data under its policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
+- **YouTube trailers:** Only when you open a YouTube trailer. Kastl does not play it itself: it opens outside the app, in the YouTube app if it is installed and otherwise in your browser (Apple TV: the YouTube app). Kastl has no embedded web player. Google receives the video request from that app or browser and may process further data under its policy: [https://policies.google.com/privacy](https://policies.google.com/privacy)
 - **Apple sample video (`devstreaming-cdn.apple.com`):** Only when you play the sample.
 
 The developer does not receive or store data transmitted between your device and these services.
@@ -104,6 +106,16 @@ On Apple TV (tvOS), Kastl includes an optional backup/configuration transfer too
 - It starts a temporary local-network-only HTTP upload endpoint exclusively while that screen is open.
 - Access is protected by a rotating **6-digit PIN** displayed on the Apple TV screen. After 5 wrong codes a new PIN is generated; after 3 used-up PINs (15 failed attempts) receiving ends.
 - The transfer stays on your local network (LAN) and does not reach any external server. It is not encrypted, so use it only on a network you trust.
+
+
+### Local server during playback with AetherEngine (iPhone, iPad, Apple TV)
+
+While a movie or series plays with the player AetherEngine, Kastl runs a small web server on your device. It exists so that the system player (AVPlayer) and AirPlay can fetch the stream that Kastl prepares from the file you play.
+
+- It runs only during such a playback and stops with it.
+- It accepts connections on the local network, on the IPv4 addresses of your device (not only on the device itself), on a random port. The traffic is **not encrypted**. The address contains a random token; there is no other sign-in.
+- It serves only the video being played. It is not an upload endpoint and gives access to no other file or data.
+- Because of it, no data is sent to the developer or to any external server. Other devices on the same network that know the address, port, and token could fetch the stream while it runs, so use a network you trust.
 
 ---
 
@@ -154,6 +166,7 @@ If you have questions or requests regarding privacy, please contact:
 - **iCloud-Schlüsselbund (eigener Schalter, standardmäßig AUS; Mac, iPhone, iPad):** Nur wenn du ihn einschaltest, werden Passwörter, Tokens, M3U-Adressen, API-Schlüssel und Anmeldungen im iCloud-Schlüsselbund gespeichert. Bereits früher synchronisierte Einträge bleiben erhalten und lesbar. Ausschalten löscht nichts; entfernst du selbst eine Quelle oder einen API-Schlüssel oder trennst dein einziges verbundenes Konto, wird der Eintrag auf allen Geräten gelöscht (Trakt und Simkl teilen sich einen Eintrag: bei ausgeschaltetem Schalter wirkt das Trennen nur eines von zwei Konten nur auf diesem Gerät).
 - **Backup-Dateien:** Exporte enthalten Zugangsdaten nur, wenn du das ausdrücklich wählst (dann unverschlüsselt).
 - **Eigene Medienquellen:** Dein Gerät verbindet sich direkt mit deinen Servern. Plex, Jellyfin und Emby erhalten Anmeldung/Token, deine Anfragen und den Wiedergabestand, App-Name/-Version/Plattform, eine zufällige Installationskennung und einen Gerätenamen (Mac: Computername; iPhone, iPad, Apple TV: nur der Gerätetyp). Die Plex-Anmeldung läuft über **plex.tv**. Alle Quellen erhalten deine dort eingegebenen Zugangsdaten, deine Anfragen, deine IP-Adresse und eine App-Kennung. Offline-Downloads gibt es nur von Plex, Jellyfin, Emby und WebDAV; IPTV wird nur gestreamt.
-- **Weitere Dienste** (direkt per HTTPS, sie sehen deine IP-Adresse): TMDB (erhält Schlüssel, Sprache, deine Suchbegriffe und nachzuschlagende Titel bzw. IDs, auch aus deinen Quellen) und OMDb (IMDb-ID, Staffel) für Metadaten; Trakt/Simkl optional (nur sichtbar, wenn ein Schlüssel vorliegt; erhalten nach dem Verbinden Wiedergabestand und Gesehen-Markierungen, Trakt auch die Merkliste); **IntroDB** (`api.introdb.app`) nur nach Einschalten – übermittelt IMDb-ID, Staffel und Folge; **Cloudflare-Speedtest** (`speed.cloudflare.com`) nur, wenn du den Test startest; **YouTube-Trailer** nur, wenn du einen öffnest (`youtube-nocookie.com`, auf Apple TV die YouTube-App). *Dieses Produkt nutzt die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.*
+- **Weitere Dienste** (direkt per HTTPS, sie sehen deine IP-Adresse): TMDB (erhält Schlüssel, Sprache, deine Suchbegriffe und nachzuschlagende Titel bzw. IDs, auch aus deinen Quellen) und OMDb (IMDb-ID, Staffel) für Metadaten; Trakt/Simkl optional (nur sichtbar, wenn ein Schlüssel vorliegt; erhalten nach dem Verbinden Wiedergabestand und Gesehen-Markierungen, Trakt auch die Merkliste); **IntroDB** (`api.introdb.app`) nur nach Einschalten – übermittelt IMDb-ID, Staffel und Folge; **Cloudflare-Speedtest** (`speed.cloudflare.com`) nur, wenn du den Test startest; **YouTube-Trailer** nur, wenn du einen öffnest (er öffnet außerhalb von Kastl: in der YouTube-App, sonst im Browser, auf Apple TV nur in der YouTube-App; Kastl hat keinen eingebetteten Web-Player). *Dieses Produkt nutzt die TMDB-API, wird jedoch nicht von TMDB unterstützt oder zertifiziert.*
 - **Apple-TV-Transfer im lokalen Netzwerk:** Läuft nur im LAN, nur solange der Bildschirm geöffnet ist, unverschlüsselt und durch eine rotierende 6-stellige PIN geschützt (nach 5 falschen Codes neue PIN; nach 3 verbrauchten PINs, also 15 Fehlversuchen, endet der Empfang).
+- **Lokaler Server bei der Wiedergabe mit AetherEngine (iPhone, iPad, Apple TV):** Solange ein Film oder eine Serie mit dem Player AetherEngine läuft, betreibt Kastl auf deinem Gerät einen kleinen Webserver, damit der System-Player (AVPlayer) und AirPlay den aufbereiteten Stream abrufen können. Er läuft nur während dieser Wiedergabe, nimmt Verbindungen im lokalen Netzwerk an (IPv4-Adressen des Geräts, zufälliger Port, unverschlüsselt, zufälliges Token in der Adresse) und liefert nur das gerade laufende Video. Dadurch gehen keine Daten an den Entwickler oder an externe Server; andere Geräte im selben Netzwerk, die Adresse, Port und Token kennen, könnten den Stream während der Wiedergabe abrufen.
 - **Löschung & Rechte:** Caches, Downloads, Quellen, Profile und Konten entfernst du in der App; iCloud-Daten in den Geräteeinstellungen. Beim Löschen der App können iCloud-Daten, Schlüsselbund-Einträge und am Mac die Dateien in `~/Downloads/Kastl` bestehen bleiben. Bei Fragen wende dich an [majorbobdev@gmail.com](mailto:majorbobdev@gmail.com).
