@@ -8,6 +8,7 @@ Kastl makes use of the following open-source projects, shaders, fonts, and APIs.
 
 1. [Kastl (MIT License)](#1-kastl-mit-license)
 2. [Media playback libraries (MPVKit 1.1.1, LGPL variant)](#2-media-playback-libraries-mpvkit-111-lgpl-variant)
+   - [Player engine for Apple TV, iPhone and iPad (AetherEngine)](#2b-player-engine-for-apple-tv-iphone-and-ipad-aetherengine)
 3. [License texts of the media libraries](#3-license-texts-of-the-media-libraries)
 4. [ArtCNN Shaders (MIT License)](#4-artcnn-shaders-mit-license)
 5. [Subtitle Fonts: Arimo, Inter, Lato, Noto Sans & Open Sans (SIL Open Font License 1.1)](#5-subtitle-fonts-arimo-inter-lato-noto-sans--open-sans-sil-open-font-license-11)
@@ -48,7 +49,7 @@ SOFTWARE.
 
 ## 2. Media playback libraries (MPVKit 1.1.1, LGPL variant)
 
-Kastl plays media with libmpv, FFmpeg and further libraries from the **LGPL** libraries of the Swift package [mpvkit/MPVKit](https://github.com/mpvkit/MPVKit), version **1.1.1** (no `-GPL` variant is used). Kastl references them through its own package manifest, `Packages/KastlMPVKit` in Kastl’s source code, without MPVKit’s OpenSSL libraries. All libraries except libmpv and the FFmpeg libraries are MPVKit 1.1.1’s prebuilt binaries (same download addresses and checksums). Libmpv and the FFmpeg libraries are **rebuilt by the Kastl project** with MPVKit 1.1.1’s build scripts and settings plus two upstream FFmpeg commits (see FFmpeg below); the recipe is `Tools/mpvkit-lgpl` in Kastl’s source code. The libraries are linked statically into the app.
+Kastl plays media with libmpv, FFmpeg and further libraries from the **LGPL** libraries of the Swift package [mpvkit/MPVKit](https://github.com/mpvkit/MPVKit), version **1.1.1** (no `-GPL` variant is used). Kastl references them through its own package manifest, `Packages/KastlMPVKit` in Kastl’s source code, without MPVKit’s OpenSSL, GnuTLS, Nettle, Hogweed and GMP libraries (TLS for https:// streams comes from the operating system). All libraries except libmpv and the FFmpeg libraries are MPVKit 1.1.1’s prebuilt binaries (same download addresses and checksums). Libmpv and the FFmpeg libraries are **rebuilt by the Kastl project** with MPVKit 1.1.1’s build scripts and settings plus two upstream FFmpeg commits (see FFmpeg below) and one change of the TLS back end; the recipe is `Tools/mpvkit-lgpl` in Kastl’s source code. The rebuilt Libmpv and FFmpeg binaries and the recipe they were rebuilt with are published at https://github.com/MajorBobAUT/KastlTV/releases/tag/mpvkit-1.1.1-lgpl2. Earlier versions of Kastl used the release https://github.com/MajorBobAUT/KastlTV/releases/tag/mpvkit-1.1.1-lgpl1 of the same project (with GnuTLS, Nettle and GMP), which stays published. The libraries are linked statically into the app.
 
 | Library | Version | License | Source code |
 |---|---|---|---|
@@ -67,9 +68,6 @@ Kastl plays media with libmpv, FFmpeg and further libraries from the **LGPL** li
 | [Little CMS](#lib-lcms2) | 2.17 | MIT | [source](https://github.com/mm2/Little-CMS/tree/5176347635785e53ee5cee92328f76fda766ecc6) |
 | [libbluray (with libudfread)](#lib-libbluray) | 1.4.0 (libudfread 1.2.0) | LGPL-2.1-or-later | [source](https://code.videolan.org/videolan/libbluray/-/tree/9f07fbb2077be7a40b062bcf2463a9941c2a3b13) |
 | [uchardet](#lib-uchardet) | 0.0.8 | MPL-1.1 / GPL-2.0-or-later / LGPL-2.1-or-later | [source](https://gitlab.freedesktop.org/uchardet/uchardet/-/tree/ae6302a016088ad07177f86d417b20010053632b) |
-| [GnuTLS (with libtasn1, libunistring, inih and CRYPTOGAMS code)](#lib-gnutls) | 3.8.11 | LGPL-2.1-or-later (libunistring: LGPL-3.0-or-later; CRYPTOGAMS and inih: BSD) | [source](https://github.com/gnutls/gnutls/tree/b841c70e101311f5711ad9fd5d24d33684c2c76d) |
-| [Nettle and Hogweed](#lib-nettle) | 3.10 | LGPL-3.0-or-later (or GPL-2.0-or-later) | [source](https://git.lysator.liu.se/nettle/nettle/-/tree/b8c841dc3278dec0812365f02370b41ea9d4ddee) |
-| [GNU MP (GMP)](#lib-gmp) | 6.2.1 | LGPL-3.0-or-later (or GPL-2.0-or-later) | [source](https://github.com/alisw/GMP/tree/2bbd52703e5af82509773264bfbd20ff8464804f) |
 | [shaderc (with glslang, SPIRV-Tools and SPIRV-Headers)](#lib-shaderc) | 2025.5 | Apache-2.0 (glslang: BSD / MIT / Apache-2.0 and others; SPIRV-Headers: MIT-style) | [source](https://github.com/google/shaderc/tree/c4b0af6c3664cd8b33ffddf452514e02a173b4d6) |
 | [MoltenVK (with SPIRV-Cross, SPIRV-Tools, Vulkan-Headers and cereal)](#lib-moltenvk) | 1.4.2 | Apache-2.0 (cereal: BSD-3-Clause) | [source](https://github.com/KhronosGroup/MoltenVK/tree/db66022459ffb663aa2b50f6b018bc2e124f5edf) |
 | [LuaJIT (Mac only)](#lib-luajit) | 2.1 | MIT | [source](https://github.com/LuaJIT/LuaJIT/tree/2460b3ff93a1c955de3d62cfc825de7d68dc272e) |
@@ -78,13 +76,20 @@ The Apple system libraries used by these components (zlib, bzip2, iconv, expat, 
 
 **Where the source code is:** each row links to the upstream source of the version used; the list of downloaded binaries with their checksums is `Packages/KastlMPVKit/Package.swift`. The build scripts, configuration flags and patches are in [mpvkit/MPVKit 1.1.1](https://github.com/mpvkit/MPVKit/tree/1.1.1) and in the `mpvkit/*-build` repositories at the release tags its `Package.swift` refers to. The corresponding source code of Kastl, including `Packages/KastlMPVKit` and the build instructions, is available on request at the support address in [SUPPORT.md](SUPPORT.md).
 
+**Replacing a library and relinking (LGPL):** the libraries in this section are linked statically into the app. For **every released version** of Kastl you can ask at the support address in [SUPPORT.md](SUPPORT.md), free of charge, for:
+
+1. the complete source code of that version of Kastl, including `Packages/KastlMPVKit` and `BUILD.md` (instructions to build and to replace a library);
+2. a **relink kit** for that version: Kastl’s own object files for each platform, the libraries exactly as they were linked, the linker command of the build and a script that relinks the app against libraries you modified.
+
+You may modify the libraries, relink Kastl with your versions for your own use, and reverse engineer Kastl to debug such modifications; Kastl’s [Terms of Use](TERMS.md) do not limit these rights (section 5). **Installation:** you can also build Kastl from the source code with Xcode and install it on your own iPhone, iPad, Apple TV or Mac with a free Apple ID (no paid developer account needed; iCloud features need a paid team and are left out in that case); `BUILD.md` describes it step by step. The libraries of the player engine for Apple TV, iPhone and iPad in section 2b are separate dynamic frameworks that you can replace inside the app bundle.
+
 <a id="lib-mpvkit"></a>
 ### MPVKit 1.1.1
 
 - **License:** LGPL-3.0
 - **Source:** <https://github.com/mpvkit/MPVKit/tree/1.1.1>
 - **Copyright:** Copyright (c) the MPVKit authors (github.com/mpvkit)
-- Swift package that provides the libraries below. Kastl references them through its own package manifest, Packages/KastlMPVKit in Kastl’s source code, derived from MPVKit’s Package.swift (LGPL variants only, without its OpenSSL libraries). All libraries except libmpv and the FFmpeg libraries are MPVKit 1.1.1’s prebuilt binaries (same download addresses and checksums). Libmpv and the FFmpeg libraries are rebuilt by the Kastl project with MPVKit 1.1.1’s build scripts and settings, plus two upstream FFmpeg commits that only replace the license header of three AArch64 files (see FFmpeg); the recipe is Tools/mpvkit-lgpl in Kastl’s source code. MPVKit’s build scripts and the patches applied to mpv are in the MPVKit repository; the build scripts of the other libraries are in the github.com/mpvkit/*-build repositories at the release tags MPVKit 1.1.1 refers to.
+- Swift package that provides the libraries below. Kastl references them through its own package manifest, Packages/KastlMPVKit in Kastl’s source code, derived from MPVKit’s Package.swift (LGPL variants only, without its OpenSSL, GnuTLS, Nettle, Hogweed and GMP libraries). All libraries except libmpv and the FFmpeg libraries are MPVKit 1.1.1’s prebuilt binaries (same download addresses and checksums). Libmpv and the FFmpeg libraries are rebuilt by the Kastl project with MPVKit 1.1.1’s build scripts and settings, plus two upstream FFmpeg commits that only replace the license header of three AArch64 files (see FFmpeg) and one change of the TLS back end (FFmpeg uses the operating system’s TLS, so GnuTLS, Nettle, Hogweed and GMP are no longer part of Kastl); the recipe is Tools/mpvkit-lgpl in Kastl’s source code. The rebuilt Libmpv and FFmpeg binaries and the recipe they were rebuilt with are published at https://github.com/MajorBobAUT/KastlTV/releases/tag/mpvkit-1.1.1-lgpl2. MPVKit’s build scripts and the patches applied to mpv are in the MPVKit repository; the build scripts of the other libraries are in the github.com/mpvkit/*-build repositories at the release tags MPVKit 1.1.1 refers to.
 - **Full license text:** [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3)
 
 <a id="lib-mpv"></a>
@@ -93,7 +98,7 @@ The Apple system libraries used by these components (zlib, bzip2, iconv, expat, 
 - **License:** LGPL-2.1-or-later
 - **Source:** <https://github.com/mpv-player/mpv/tree/b0841e8c4d156b8403dc1876c4cbd9011eb583f3>
 - **Copyright:** Copyright (c) 2000-2026 mpv/MPlayer/mplayer2 projects
-- Built with -Dgpl=false (GPL-only files excluded) and with the patches in MPVKit 1.1.1 (Sources/BuildScripts/patch/libmpv); rebuilt by the Kastl project with MPVKit 1.1.1’s build scripts (Tools/mpvkit-lgpl). Linked with FFmpeg under LGPL version 3.
+- Built with -Dgpl=false (GPL-only files excluded) and with the patches in MPVKit 1.1.1 (Sources/BuildScripts/patch/libmpv); rebuilt by the Kastl project with MPVKit 1.1.1’s build scripts (Tools/mpvkit-lgpl). The rebuilt Libmpv and FFmpeg binaries and the recipe they were rebuilt with are published at https://github.com/MajorBobAUT/KastlTV/releases/tag/mpvkit-1.1.1-lgpl2. Linked with FFmpeg under LGPL version 3.
 - **Full license text:** [GNU Lesser General Public License, Version 2.1](#text-lgpl21) – plus the notices below
 
 <details>
@@ -188,7 +193,7 @@ FFmpeg was built as GPL).
 - **License:** LGPL-3.0-or-later
 - **Source:** <https://github.com/FFmpeg/FFmpeg/tree/74e4393595cf2b5857f0da925c4e0dd74ea306e5>, plus the commits <https://github.com/FFmpeg/FFmpeg/commit/2f2d6f21eb194ff127344c3b0d038f5069182cfa> and <https://github.com/FFmpeg/FFmpeg/commit/6fa44faf5d61db3d4bedbf951adcd70cb7f5d0a4>
 - **Copyright:** Copyright (c) 2000-2026 the FFmpeg developers
-- Libraries: libavcodec, libavdevice, libavfilter, libavformat, libavutil, libswresample, libswscale. Configured with --enable-version3, without --enable-gpl and --enable-nonfree. Built from the n9.1 sources plus two upstream commits that only replace the license header of three AArch64 files (before: GPL-2.0-or-later, after: LGPL-2.1-or-later) and change no code: 2f2d6f21eb194ff127344c3b0d038f5069182cfa (libavutil/aarch64/crc.S) and 6fa44faf5d61db3d4bedbf951adcd70cb7f5d0a4 (libavcodec/aarch64/ac3dsp_init_aarch64.c, libavcodec/aarch64/ac3dsp_neon.S). The patches are in Tools/mpvkit-lgpl/patches/FFmpeg in Kastl’s source code. This software is based in part on the work of the Independent JPEG Group.
+- Libraries: libavcodec, libavdevice, libavfilter, libavformat, libavutil, libswresample, libswscale. Configured with --enable-version3 and --enable-securetransport (TLS comes from the operating system), without --enable-gpl, --enable-nonfree, --enable-gnutls, --enable-gmp and OpenSSL. Built from the n9.1 sources plus two upstream commits that only replace the license header of three AArch64 files (before: GPL-2.0-or-later, after: LGPL-2.1-or-later) and change no code: 2f2d6f21eb194ff127344c3b0d038f5069182cfa (libavutil/aarch64/crc.S) and 6fa44faf5d61db3d4bedbf951adcd70cb7f5d0a4 (libavcodec/aarch64/ac3dsp_init_aarch64.c, libavcodec/aarch64/ac3dsp_neon.S). The patches are in Tools/mpvkit-lgpl/patches/FFmpeg in Kastl’s source code. The rebuilt Libmpv and FFmpeg binaries and the recipe they were rebuilt with are published at https://github.com/MajorBobAUT/KastlTV/releases/tag/mpvkit-1.1.1-lgpl2. This software is based in part on the work of the Independent JPEG Group.
 - **Full license text:** [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3) – plus the notices below
 
 <details>
@@ -3254,318 +3259,6 @@ That's all there is to it!
 
 </details>
 
-<a id="lib-gnutls"></a>
-### GnuTLS (with libtasn1, libunistring, inih and CRYPTOGAMS code) 3.8.11
-
-- **License:** LGPL-2.1-or-later (libunistring: LGPL-3.0-or-later; CRYPTOGAMS and inih: BSD)
-- **Source:** <https://github.com/gnutls/gnutls/tree/b841c70e101311f5711ad9fd5d24d33684c2c76d>
-- **Copyright:** Copyright (C) 2000-2025 Free Software Foundation, Inc., Red Hat, Inc. and others; libtasn1 and libunistring: Copyright (C) Free Software Foundation, Inc.
-- libtasn1 source: https://gitlab.com/gnutls/libtasn1/-/tree/6b45b25e94ea538192cc0f97e9ad57171d1c6374. gnulib and libunistring modules: https://gitlab.com/libidn/gnulib-mirror, commit 05c63bc908a67a316fea29ddf4c702d89cf5bdec. Built without the GPL parts of GnuTLS (no OpenSSL compatibility library, no tools).
-- **Full license text:** [GNU Lesser General Public License, Version 2.1](#text-lgpl21), [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3) – plus the notices below
-
-<details>
-<summary>CRYPTOGAMS (x86 assembly): license.txt</summary>
-
-````text
-====================================================================
-Written by Andy Polyakov <appro@fy.chalmers.se> for the OpenSSL
-project. The module is, however, dual licensed under OpenSSL and
-CRYPTOGAMS licenses depending on where you obtain it. For further
-details see https://www.openssl.org/~appro/cryptogams/.
-====================================================================
-
-Copyright (c) 2006-2012, CRYPTOGAMS by <appro@openssl.org>
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions
-are met:
-
-      *	Redistributions of source code must retain copyright notices,
-	this list of conditions and the following disclaimer.
-
-      *	Redistributions in binary form must reproduce the above
-	copyright notice, this list of conditions and the following
-	disclaimer in the documentation and/or other materials
-	provided with the distribution.
-
-      *	Neither the name of the CRYPTOGAMS nor the names of its
-	copyright holder and contributors may be used to endorse or
-	promote products derived from this software without specific
-	prior written permission.
-
-ALTERNATIVELY, provided that this notice is retained in full, this
-product may be distributed under the terms of the GNU General Public
-License (GPL), in which case the provisions of the GPL apply INSTEAD OF
-those given above.
-
-THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDER AND CONTRIBUTORS
-"AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-
-
-######################################################################
-## Constant-time SSSE3 AES core implementation.
-## version 0.1
-##
-## By Mike Hamburg (Stanford University), 2009
-## Public domain.
-##
-## For details see https://shiftleft.org/papers/vector_aes/ and
-## https://crypto.stanford.edu/vpaes/.
-````
-
-</details>
-
-<details>
-<summary>CRYPTOGAMS (AArch64 assembly): file header</summary>
-
-````text
-# Copyright (c) 2011-2016, Andy Polyakov <appro@openssl.org>
-# All rights reserved.
-#
-# Redistribution and use in source and binary forms, with or without
-# modification, are permitted provided that the following conditions
-# are met:
-# 
-#     * Redistributions of source code must retain copyright notices,
-#      this list of conditions and the following disclaimer.
-#
-#     * Redistributions in binary form must reproduce the above
-#      copyright notice, this list of conditions and the following
-#      disclaimer in the documentation and/or other materials
-#      provided with the distribution.
-#
-#     * Neither the name of the Andy Polyakov nor the names of its
-#      copyright holder and contributors may be used to endorse or
-#      promote products derived from this software without specific
-#      prior written permission.
-#
-# ALTERNATIVELY, provided that this notice is retained in full, this
-# product may be distributed under the terms of the GNU General Public
-# License (GPL), in which case the provisions of the GPL apply INSTEAD OF
-# those given above.
-#
-# THIS SOFTWARE IS PROVIDED BY THE COPYRIGHT HOLDER AND CONTRIBUTORS
-# "AS IS" AND ANY EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT
-# LIMITED TO, THE IMPLIED WARRANTIES OF MERCHANTABILITY AND FITNESS FOR
-# A PARTICULAR PURPOSE ARE DISCLAIMED. IN NO EVENT SHALL THE COPYRIGHT
-# OWNER OR CONTRIBUTORS BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL,
-# SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES (INCLUDING, BUT NOT
-# LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES; LOSS OF USE,
-# DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND ON ANY
-# THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-# (INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE
-# OF THIS SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-#
-````
-
-</details>
-
-<details>
-<summary>inih: LICENSE.txt</summary>
-
-````text
-The "inih" library is distributed under the New BSD license:
-
-Copyright (c) 2009, Ben Hoyt
-All rights reserved.
-
-Redistribution and use in source and binary forms, with or without
-modification, are permitted provided that the following conditions are met:
-    * Redistributions of source code must retain the above copyright
-      notice, this list of conditions and the following disclaimer.
-    * Redistributions in binary form must reproduce the above copyright
-      notice, this list of conditions and the following disclaimer in the
-      documentation and/or other materials provided with the distribution.
-    * Neither the name of Ben Hoyt nor the names of its contributors
-      may be used to endorse or promote products derived from this software
-      without specific prior written permission.
-
-THIS SOFTWARE IS PROVIDED BY BEN HOYT ''AS IS'' AND ANY
-EXPRESS OR IMPLIED WARRANTIES, INCLUDING, BUT NOT LIMITED TO, THE IMPLIED
-WARRANTIES OF MERCHANTABILITY AND FITNESS FOR A PARTICULAR PURPOSE ARE
-DISCLAIMED. IN NO EVENT SHALL BEN HOYT BE LIABLE FOR ANY
-DIRECT, INDIRECT, INCIDENTAL, SPECIAL, EXEMPLARY, OR CONSEQUENTIAL DAMAGES
-(INCLUDING, BUT NOT LIMITED TO, PROCUREMENT OF SUBSTITUTE GOODS OR SERVICES;
-LOSS OF USE, DATA, OR PROFITS; OR BUSINESS INTERRUPTION) HOWEVER CAUSED AND
-ON ANY THEORY OF LIABILITY, WHETHER IN CONTRACT, STRICT LIABILITY, OR TORT
-(INCLUDING NEGLIGENCE OR OTHERWISE) ARISING IN ANY WAY OUT OF THE USE OF THIS
-SOFTWARE, EVEN IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
-````
-
-</details>
-
-<a id="lib-nettle"></a>
-### Nettle and Hogweed 3.10
-
-- **License:** LGPL-3.0-or-later (or GPL-2.0-or-later)
-- **Source:** <https://git.lysator.liu.se/nettle/nettle/-/tree/b8c841dc3278dec0812365f02370b41ea9d4ddee>
-- **Copyright:** Copyright (C) Niels Möller and the Nettle authors (see AUTHORS below)
-- Used under the LGPL version 3 option.
-- **Full license text:** [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3) – plus the notices below
-
-<details>
-<summary>Nettle: AUTHORS</summary>
-
-````text
-Authors of GNU Nettle
-
-The oldest code in Nettle was copied into precursors of the Nettle
-library from other public domain or LGPLv2 sources.
-
-Steve Reid		Original CAST128 implementation
-Dana L. How		Original DES implementation,
-Colin Plumb		Original MD5 implementation
-Peter Gutmann		Original SHA1 implementation
-Andrew Kuchling		Original MD2 implementation
-
-Free Software Foundation
-			Holds copyrights on code ported from
-			libgcrypt, written by Werner Koch and others.
-
-J.H.M. Dassen		Original port of blowfish to GNU lsh, later
-			split off into Nettle. (This blowfish
-			implementation was replaced later).
-			Twofish tests.
-
-Ruud de Rooij		Twofish implementation for GNU lsh, later split off into Nettle.
-
-Rafael Sevilla		AES C and x86 implementation, original port of
-			Serpent, for GNU lsh, later split off into Nettle.
-
-Authors of Nettle (in roughly chronological order of initial contribution)
-
-Niels Möller		Main author.
-
-Dan Egnor		Base64 conversion.
-
-Andreas Sigfridsson	Port of MD2, from Andrew Kuchling's python
-			cryptography toolkit.
-
-Marcus Comstedt		Implemented MD4.
-
-D. J. Bernstein		Salsa20 public domain reference implementation.
-
-Simon Josefsson		Port of Arctwo, from GnuTLS and libgcrypt. New
-			ports of LGPL Serpent and Blowfish code, from
-			libgcrypt. Port of Salsa20, based on djb's
-			reference. Implementation of PBKDF2 (RFC
-			2898) and drbg-ctr.
-
-Henrik Grubbström	AES assembly for Sparc64.
-
-Magnus Holmgren		Conversion of DSA keys from DER format to SEXP
-			format.
-
-Daniel Kahn Gillmor	Added the lists for nettle_get_ciphers,
-			nettle_get_hashes and nettle_get_armors. Test
-			vectors for hashes and hmac.
-
-Nippon Telegraph and Telephone Corporation
-			LGPL:ed reference implementation of the
-			Camellia cipher.
-
-Andrew M. (floodyberry)
-			The poly1305 code nettle's C implementation is
-			derived from.
-
-Aleksey Kravchenko	The gosthash94 implementation in rhash library.
-
-Stefan Metzmacher, Jeremy Allison, Michael Adam
-			Contributed to the CMAC code, which was added
-			to Nettle by Nikos Mavroyanopoulos.
-
-Nikos Mavroyanopoulos	GCM implementation, RSA blinding code,
-			interface for general rsa-pkcs1 signatures.
-			Port of gosthash94 implementation from rhash. Port of
-			poly1305. Salsa20r12 variant. HKDF (RFC 5869)
-			implementation. CMAC and SIV-CMAV
-			implementation. CTR and GCM optimizations.
-			Implementation of versioned symbols. Setup of
-			.gitlab-ci.yml. Large number of smaller fixes.
-
-Andres Mejia		Ported Ripemd160 from libgcrypt.
-
-Martin Storsjö		Implemented m4 macrology to make x86_64
-			assembly files work with the windows ABI.
-			Several other portability improvements.
-
-Jeronimo Pellegrini	Documentation for base16 and base64 functions.
-
-Tim Ruehsen		Several smaller cleanups and bugfixes.
-
-Fredrik Thulin		Test vectors for pbkdf2-hmac-sha512.
-
-Joachim Strömbergson	Chacha implementation. Support for sha512_224
-			and sha512_256.
-
-Owen Kirby		Implementation of CCM mode.
-
-Amos Jeffries		Implementation of base64url encoding.
-
-Daiki Ueno		Implementation of RSA-PSS signatures,
-			curve448, SHA3 shake, ed448-shake256 signatures,
-			chacha functions for 32-bit nonce, struct
-			nettle_mac interface, siv-gcm, RSA-OAEP.
-
-Dmitry Baryshkov	CFB and CFB8 modes, CMAC64. gosthash94cp and
-			Streebog hash functions, GOST DSA signatures
-			and curves GC256B and GC512A. Various bug
-			fixes and cleanups.
-
-Simo Sorce		Side-channel silent RSA functions. XTS
-			implementation.
-
-H.J. Lu			Assembly annotations for Intel "Control-flow
-			Enforcement Technology".
-
-Stephen R. van den Berg
-			Port of bcrypt.
-
-Mamone Tarsha Kurdi	Powerpc64 assembly and fat build setup,
-			including AES, GCM and poly1305. Arm64 assembly and fat
-			build setup, including AES, Chacha, GCM, SHA1,
-			SHA256. S390x assembly and fat build setup,
-			including AES, Chacha, memxor, memxor3, SHA1,
-			SHA256, SHA512, SHA3.
-
-Nicolas Mora		RFC 3394 keywrap, RSA-OAEP.
-
-Tianjia Zhang		SM3 hash function, SM4 block cipher.
-
-Amitay Isaacs		Powerpc64 assembly for secp192r1, secp224r1
-			and secp256r1.
-
-Martin Schwenke		Powerpc64 assembly for secp384r1, secp521r1,
-			curve25519 and curve448.
-
-Zoltan Fridrich		Balloon password hashing.
-
-Danny Tsen		Powerpc64 assembly for combined GCM-AES.
-
-Eric Richter		Powerpc64 sha256 assembly.
-````
-
-</details>
-
-<a id="lib-gmp"></a>
-### GNU MP (GMP) 6.2.1
-
-- **License:** LGPL-3.0-or-later (or GPL-2.0-or-later)
-- **Source:** <https://github.com/alisw/GMP/tree/2bbd52703e5af82509773264bfbd20ff8464804f>
-- **Copyright:** Copyright 1991-2020 Free Software Foundation, Inc.
-- Used under the LGPL version 3 option. Upstream: https://gmplib.org
-- **Full license text:** [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3)
-
 <a id="lib-shaderc"></a>
 ### shaderc (with glslang, SPIRV-Tools and SPIRV-Headers) 2025.5
 
@@ -5217,6 +4910,458 @@ https://creativecommons.org/licenses/publicdomain
 ````
 
 </details>
+
+## 2b. Player engine for Apple TV, iPhone and iPad (AetherEngine)
+
+Kastl for Apple TV, iPhone and iPad contains a third player, **AetherEngine**, which plays movies and series by default (Settings, Player, AetherEngine; it can be switched off there). It is not part of the Mac app. Unlike the libraries in section 2 it is linked **dynamically**: AetherEngine is the framework `KastlAether.framework`, and its FFmpeg is a separate set of dynamic frameworks (`AetherLib*.framework`) that do not share code with the FFmpeg of mpv. Because they are separate files inside the app, you can replace them with your own builds. Kastl references it through its own package manifest, `Packages/KastlAether` in Kastl’s source code, with exact versions and revisions (see its README). The source code of each component is at the address in the table.
+
+| Library | Version | License | Source code |
+|---|---|---|---|
+| [AetherEngine](#lib-aetherengine) | 7.83.1 | LGPL-3.0 with Apple Store / DRM exception | [source](https://github.com/superuser404notfound/aetherengine/tree/7.83.1) |
+| [FFmpegBuild (FFmpeg n9.1, dav1d 1.5.5, zimg 3.0.6, libzvbi 0.2.46)](#lib-ffmpegbuild) | 4.1.4 | LGPL-2.1-or-later (FFmpeg, libzvbi), BSD-2-Clause (dav1d), WTFPL (zimg) | [source](https://github.com/superuser404notfound/FFmpegBuild/tree/4.1.4) |
+| [libdovi in AetherEngine (LibDovi)](#lib-libdovi-aether) | 2.2.0 (dolby_vision 3.4.0) | MIT | [source](https://github.com/superuser404notfound/LibDovi/tree/2.2.0) |
+
+<a id="lib-aetherengine"></a>
+### AetherEngine 7.83.1
+
+- **License:** LGPL-3.0 with Apple Store / DRM exception (the text follows; the LGPL version 3 is also in [section 3](#text-lgpl3))
+- **Source:** <https://github.com/superuser404notfound/aetherengine/tree/7.83.1>
+- **Copyright:** Copyright (C) 2026 Vincent Herbst
+- Linked unmodified, as a dynamic framework, with all optional components (TrueHD / DTS:X object audio, dual-layer Dolby Vision, FEL curves, Dolby Vision stills) switched off. It carries Anime4K’s upscale kernels (MIT, Copyright (c) 2019-2021 bloc97) and a port of dav1d’s film grain synthesis (BSD-2-Clause, see dav1d in [FFmpegBuild](#lib-ffmpegbuild)).
+
+<details>
+<summary>AetherEngine: LICENSE</summary>
+
+````text
+AetherEngine License
+====================
+
+Copyright (C) 2026 Vincent Herbst
+
+AetherEngine is licensed under the GNU Lesser General Public
+License, version 3, with the Apple Store / DRM Exception below.
+The full text of LGPL v3 follows after the exception.
+
+
+APP STORE / DRM EXCEPTION
+=========================
+
+As an additional permission under Section 7 of the GNU General
+Public License v3 (and, where this license is the GNU Lesser
+General Public License v3, by reference through Section 4 of
+LGPL v3 incorporating GPL §7), the copyright holder grants
+permission to distribute, install, and use this Program — and
+any modified versions thereof — through application stores and
+beta-distribution platforms operated by third parties (including
+but not limited to the Apple App Store and Apple TestFlight),
+even where the platform's terms impose restrictions on:
+
+  - signing or re-signing of the binary by anyone other than
+    the original developer or the platform operator;
+  - tamper protection, FairPlay-style DRM, or similar
+    integrity controls applied to the binary by the platform;
+  - end-user redistribution of the installed binary outside
+    the platform's own channels;
+  - end-user re-linking of the installed binary against
+    modified versions of the Program,
+
+even where such restrictions would otherwise be incompatible
+with Sections 4-6 of GPL v3.
+
+This permission applies solely to the binary distribution path.
+It does not waive any obligation under this License regarding
+the source code: the complete corresponding source for the
+Program (including any modifications) remains available at the
+upstream public repository, and recipients retain every right
+granted by GPL v3 (or LGPL v3) with respect to that source —
+they may obtain it, study it, modify it, build their own copy,
+and distribute their modified version under the same license,
+outside the constraints of any application store.
+
+
+                   GNU LESSER GENERAL PUBLIC LICENSE
+                       Version 3, 29 June 2007
+
+ Copyright (C) 2007 Free Software Foundation, Inc. <https://fsf.org/>
+ Everyone is permitted to copy and distribute verbatim copies
+ of this license document, but changing it is not allowed.
+
+
+  This version of the GNU Lesser General Public License incorporates
+the terms and conditions of version 3 of the GNU General Public
+License, supplemented by the additional permissions listed below.
+
+  0. Additional Definitions.
+
+  As used herein, "this License" refers to version 3 of the GNU Lesser
+General Public License, and the "GNU GPL" refers to version 3 of the GNU
+General Public License.
+
+  "The Library" refers to a covered work governed by this License,
+other than an Application or a Combined Work as defined below.
+
+  An "Application" is any work that makes use of an interface provided
+by the Library, but which is not otherwise based on the Library.
+Defining a subclass of a class defined by the Library is deemed a mode
+of using an interface provided by the Library.
+
+  A "Combined Work" is a work produced by combining or linking an
+Application with the Library.  The particular version of the Library
+with which the Combined Work was made is also called the "Linked
+Version".
+
+  The "Minimal Corresponding Source" for a Combined Work means the
+Corresponding Source for the Combined Work, excluding any source code
+for portions of the Combined Work that, considered in isolation, are
+based on the Application, and not on the Linked Version.
+
+  The "Corresponding Application Code" for a Combined Work means the
+object code and/or source code for the Application, including any data
+and utility programs needed for reproducing the Combined Work from the
+Application, but excluding the System Libraries of the Combined Work.
+
+  1. Exception to Section 3 of the GNU GPL.
+
+  You may convey a covered work under sections 3 and 4 of this License
+without being bound by section 3 of the GNU GPL.
+
+  2. Conveying Modified Versions.
+
+  If you modify a copy of the Library, and, in your modifications, a
+facility refers to a function or data to be supplied by an Application
+that uses the facility (other than as an argument passed when the
+facility is invoked), then you may convey a copy of the modified
+version:
+
+   a) under this License, provided that you make a good faith effort to
+   ensure that, in the event an Application does not supply the
+   function or data, the facility still operates, and performs
+   whatever part of its purpose remains meaningful, or
+
+   b) under the GNU GPL, with none of the additional permissions of
+   this License applicable to that copy.
+
+  3. Object Code Incorporating Material from Library Header Files.
+
+  The object code form of an Application may incorporate material from
+a header file that is part of the Library.  You may convey such object
+code under terms of your choice, provided that, if the incorporated
+material is not limited to numerical parameters, data structure
+layouts and accessors, or small macros, inline functions and templates
+(ten or fewer lines in length), you do both of the following:
+
+   a) Give prominent notice with each copy of the object code that the
+   Library is used in it and that the Library and its use are
+   covered by this License.
+
+   b) Accompany the object code with a copy of the GNU GPL and this license
+   document.
+
+  4. Combined Works.
+
+  You may convey a Combined Work under terms of your choice that,
+taken together, effectively do not restrict modification of the
+portions of the Library contained in the Combined Work and reverse
+engineering for debugging such modifications, if you also do each of
+the following:
+
+   a) Give prominent notice with each copy of the Combined Work that
+   the Library is used in it and that the Library and its use are
+   covered by this License.
+
+   b) Accompany the Combined Work with a copy of the GNU GPL and this license
+   document.
+
+   c) For a Combined Work that displays copyright notices during
+   execution, include the copyright notice for the Library among
+   these notices, as well as a reference directing the user to the
+   copies of the GNU GPL and this license document.
+
+   d) Do one of the following:
+
+       0) Convey the Minimal Corresponding Source under the terms of this
+       License, and the Corresponding Application Code in a form
+       suitable for, and under terms that permit, the user to
+       recombine or relink the Application with a modified version of
+       the Linked Version to produce a modified Combined Work, in the
+       manner specified by section 6 of the GNU GPL for conveying
+       Corresponding Source.
+
+       1) Use a suitable shared library mechanism for linking with the
+       Library.  A suitable mechanism is one that (a) uses at run time
+       a copy of the Library already present on the user's computer
+       system, and (b) will operate properly with a modified version
+       of the Library that is interface-compatible with the Linked
+       Version.
+
+   e) Provide Installation Information, but only if you would otherwise
+   be required to provide such information under section 6 of the
+   GNU GPL, and only to the extent that such information is
+   necessary to install and execute a modified version of the
+   Combined Work produced by recombining or relinking the
+   Application with a modified version of the Linked Version. (If
+   you use option 4d0, the Installation Information must accompany
+   the Minimal Corresponding Source and Corresponding Application
+   Code. If you use option 4d1, you must provide the Installation
+   Information in the manner specified by section 6 of the GNU GPL
+   for conveying Corresponding Source.)
+
+  5. Combined Libraries.
+
+  You may place library facilities that are a work based on the
+Library side by side in a single library together with other library
+facilities that are not Applications and are not covered by this
+License, and convey such a combined library under terms of your
+choice, if you do both of the following:
+
+   a) Accompany the combined library with a copy of the same work based
+   on the Library, uncombined with any other library facilities,
+   conveyed under the terms of this License.
+
+   b) Give prominent notice with the combined library that part of it
+   is a work based on the Library, and explaining where to find the
+   accompanying uncombined form of the same work.
+
+  6. Revised Versions of the GNU Lesser General Public License.
+
+  The Free Software Foundation may publish revised and/or new versions
+of the GNU Lesser General Public License from time to time. Such new
+versions will be similar in spirit to the present version, but may
+differ in detail to address new problems or concerns.
+
+  Each version is given a distinguishing version number. If the
+Library as you received it specifies that a certain numbered version
+of the GNU Lesser General Public License "or any later version"
+applies to it, you have the option of following the terms and
+conditions either of that published version or of any later version
+published by the Free Software Foundation. If the Library as you
+received it does not specify a version number of the GNU Lesser
+General Public License, you may choose any version of the GNU Lesser
+General Public License ever published by the Free Software Foundation.
+
+  If the Library as you received it specifies that a proxy can decide
+whether future versions of the GNU Lesser General Public License shall
+apply, that proxy's public statement of acceptance of any version is
+permanent authorization for you to choose that version for the
+Library.
+````
+
+</details>
+
+<details>
+<summary>AetherEngine: Anime4K and dav1d notices</summary>
+
+````text
+AetherEngine 7.83.1 – third-party notices carried with the binary
+(AetherEngine's own license, with the Apple Store / DRM exception, is in license_aetherengine; the LGPL texts are listed under it.)
+
+======================================================================
+Anime4K (compiled into AetherEngine as the line-art scaler's Metal kernels)
+Upscale CNN x2 (S) and Restore CNN (S), https://github.com/bloc97/Anime4K
+======================================================================
+
+MIT License
+
+Copyright (c) 2019-2021 bloc97
+All rights reserved.
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+======================================================================
+dav1d film grain synthesis (ported into AetherEngine's AV1 film grain shader, dav1d 1.5.4)
+The dav1d BSD 2-clause license text is in license_dav1d.
+======================================================================
+````
+
+</details>
+
+<a id="lib-ffmpegbuild"></a>
+### FFmpegBuild 4.1.4
+
+- **License:** LGPL-2.1-or-later (FFmpeg, libzvbi), BSD-2-Clause (dav1d), WTFPL (zimg); [LGPL version 2.1](#text-lgpl21)
+- **Source:** <https://github.com/superuser404notfound/FFmpegBuild/tree/4.1.4>
+- **Copyright:** Copyright (c) 2000-2026 the FFmpeg developers; dav1d: Copyright © 2018-2025 VideoLAN and dav1d authors; zimg: Copyright (C) Sam Hocevar; libzvbi 0.2.46
+- Embedded as the dynamic frameworks AetherLibavcodec, AetherLibavformat, AetherLibavutil, AetherLibswresample, AetherLibswscale, AetherLibavfilter, AetherLibdav1d, AetherLibzimg and AetherLibzvbi. FFmpeg is configured without `--enable-gpl` and `--enable-version3`; the three AArch64 files that FFmpeg n9.1 carries under a GPL header are built under the LGPL header FFmpeg relicensed them to; libzvbi’s GPL-2 files are removed; no OpenSSL. FFmpegBuild’s local FFmpeg patches and build script are in the repository at the address above.
+
+<details>
+<summary>FFmpegBuild: notices and license texts</summary>
+
+````text
+FFmpegBuild 4.1.4 (https://github.com/superuser404notfound/FFmpegBuild, tag 4.1.4, revision 1a76a7b839aaf3c1ae226e081c789767b8008084)
+The FFmpeg libraries that AetherEngine runs on (AetherLibav*.framework, dynamic). Not the FFmpeg of mpv.
+
+Components: FFmpeg n9.1 (libavcodec, libavformat, libavutil, libswresample, libswscale, libavfilter) LGPL-2.1-or-later; dav1d 1.5.5 BSD-2-Clause;
+zimg 3.0.6 WTFPL; libzvbi 0.2.46 LGPL-2.0-or-later (ure.c MIT).
+FFmpeg is configured without --enable-gpl and without --enable-version3 (plain LGPL-2.1-or-later). The three AArch64 files FFmpeg n9.1 carries
+under a GPL-2.0-or-later header were relicensed upstream to LGPL-2.1-or-later (crc.S 2f2d6f21, ac3dsp 6fa44faf); FFmpegBuild applies those header
+commits. libzvbi's three GPL-2 files (packet-830.c, pdc.c, exp-vtx.c) are removed from the library. No OpenSSL. Local FFmpeg patches (modifications in the
+LGPL sense, published in FFmpegBuild's build.sh and patches/): see https://github.com/superuser404notfound/FFmpegBuild/tree/4.1.4#local-ffmpeg-patches
+
+# Third-party licenses
+
+FFmpegBuild's shipped xcframeworks aggregate the following components. Apps
+that distribute these frameworks must reproduce the applicable license texts
+(for example on an acknowledgements screen or in bundled documentation).
+
+| Component | Frameworks | License | Text |
+| --- | --- | --- | --- |
+| FFmpeg (libavcodec, libavformat, libavutil, libswresample, libswscale, libavfilter) | `AetherLibavcodec`, `AetherLibavformat`, `AetherLibavutil`, `AetherLibswresample`, `AetherLibswscale`, `AetherLibavfilter` | LGPL-2.1-or-later | [LGPL-2.1.txt](LGPL-2.1.txt) |
+| dav1d | `AetherLibdav1d` | BSD-2-Clause | [dav1d.BSD-2-Clause.txt](dav1d.BSD-2-Clause.txt) |
+| zimg | `AetherLibzimg` | WTFPL | [zimg.WTFPL.txt](zimg.WTFPL.txt) |
+| libzvbi (library sources) | `AetherLibzvbi` | LGPL-2.0-or-later (conveyed under LGPL-2.1), `ure.c` under MIT | [LGPL-2.1.txt](LGPL-2.1.txt), [libzvbi-ure.MIT.txt](libzvbi-ure.MIT.txt) |
+
+Notes:
+
+- FFmpeg is configured without `--enable-gpl` and without `--enable-version3`,
+  so the FFmpeg portions are plain LGPL-2.1-or-later. The exact configure
+  flags are in [build.sh](../build.sh).
+- libzvbi's tree contains three GPL-2 licensed source files
+  (`packet-830.c`, `pdc.c`, `exp-vtx.c`). `build.sh` removes them from the
+  library and replaces the two referenced entry points with LGPL stubs, so no
+  GPL code is compiled into the shipped binaries. This is a modification of
+  libzvbi in the sense of LGPL section 2; the modification is published in
+  `build.sh` (`patch_zvbi`).
+- FFmpeg n9.1 has three aarch64 files with a GPL-2.0-or-later header that
+  upstream compiles in without `--enable-gpl`. FFmpeg relicensed all three to
+  LGPL-2.1-or-later after n9.1 was tagged: `libavutil/aarch64/crc.S` on
+  2026-12-07, `libavcodec/aarch64/ac3dsp_init_aarch64.c` and `ac3dsp_neon.S`
+  on 2026-12-11. `build.sh` applies those header commits
+  (`patch_ffmpeg_crc_aarch64_lgpl`, `patch_ffmpeg_ac3dsp_aarch64_lgpl`).
+  Releases up to 4.1.0 contain all three under the GPL header, and 4.1.1
+  leaves the two ac3dsp files out (FFmpegBuild issue 16).
+- The FFmpeg sources also carry a small set of local patches, which modify
+  FFmpeg in the same LGPL section 2 sense. Each one is listed and explained
+  in the top-level [README](../README.md#local-ffmpeg-patches) and applied by
+  the `patch_ffmpeg*` functions in [build.sh](../build.sh), where its code is
+  published.
+- dav1d and zimg are built from unmodified upstream sources.
+
+======================================================================
+zimg: WTFPL
+======================================================================
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+                    Version 2, December 2004
+
+ Copyright (C) 2004 Sam Hocevar <sam@hocevar.net>
+
+ Everyone is permitted to copy and distribute verbatim or modified
+ copies of this license document, and changing it is allowed as long
+ as the name is changed.
+
+            DO WHAT THE FUCK YOU WANT TO PUBLIC LICENSE
+   TERMS AND CONDITIONS FOR COPYING, DISTRIBUTION AND MODIFICATION
+
+  0. You just DO WHAT THE FUCK YOU WANT TO.
+
+
+======================================================================
+libzvbi: ure.c (MIT)
+======================================================================
+libzvbi: src/ure.c and src/ure.h (Unicode regular expression matcher)
+=====================================================================
+
+These two files are part of the shipped Libzvbi framework and carry their
+own MIT license rather than libzvbi's LGPL. The notice below is reproduced
+verbatim from src/ure.c of libzvbi v0.2.44.
+
+    Copyright 1997, 1998, 1999 Computing Research Labs,
+    New Mexico State University
+
+    Modifications and fixes for the Zapping 0.5 release by
+    Iñaki García Etxebarrria <garetxe@users.sourceforge.net>
+
+    Modifications by Michael H. Schimek <mschimek@users.sf.net>
+    for libzvbi 0.1: Added character classes :gfx: and :drcs:,
+    commented out the surrogate expansion and IGNORE_NONSPACING
+    in ure_exec since we don't need that.
+
+    Permission is hereby granted, free of charge, to any person obtaining a
+    copy of this software and associated documentation files (the "Software"),
+    to deal in the Software without restriction, including without limitation
+    the rights to use, copy, modify, merge, publish, distribute, sublicense,
+    and/or sell copies of the Software, and to permit persons to whom the
+    Software is furnished to do so, subject to the following conditions:
+
+    The above copyright notice and this permission notice shall be included in
+    all copies or substantial portions of the Software.
+
+    THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+    IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+    FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.  IN NO EVENT SHALL
+    THE COMPUTING RESEARCH LAB OR NEW MEXICO STATE UNIVERSITY BE LIABLE FOR ANY
+    CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT
+    OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE SOFTWARE OR
+    THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+
+dav1d (BSD-2-Clause): the text is in license_dav1d; the LGPL-2.1 text is below.
+````
+
+</details>
+
+<a id="lib-libdovi-aether"></a>
+### libdovi in AetherEngine (LibDovi) 2.2.0
+
+- **License:** MIT
+- **Source:** <https://github.com/superuser404notfound/LibDovi/tree/2.2.0>
+- **Copyright:** Copyright (c) 2026 Vincent Herbst (packaging); the dolby_vision crate: Copyright (c) quietvoid and contributors (dovi_tool), used under its MIT option.
+
+<details>
+<summary>LibDovi: LICENSE</summary>
+
+````text
+LibDovi 2.2.0 (https://github.com/superuser404notfound/LibDovi, revision caff700968700467c089a3f38c8b4180620518b5), used by AetherEngine
+Static library of the dolby_vision crate 3.4.0 (libdovi) from dovi_tool, https://github.com/quietvoid/dovi_tool
+
+MIT License
+
+Copyright (c) 2026 Vincent Herbst (packaging, build scripts)
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.
+
+---
+
+Third-party notice: Dovi.xcframework contains the compiled `dolby_vision`
+Rust crate (libdovi) from the dovi_tool project,
+Copyright (c) quietvoid and contributors,
+dual-licensed under MIT OR Apache-2.0 (https://github.com/quietvoid/dovi_tool).
+It is consumed here under the MIT option.
+````
+
+</details>
+
+---
 
 ## 3. License texts of the media libraries
 
