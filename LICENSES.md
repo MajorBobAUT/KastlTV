@@ -7,7 +7,7 @@ Kastl makes use of the following open-source projects, shaders, fonts, and APIs.
 ## Table of Contents
 
 1. [Kastl (MIT License)](#1-kastl-mit-license)
-2. [Media playback libraries (MPVKit 1.0.0, LGPL variant)](#2-media-playback-libraries-mpvkit-100-lgpl-variant)
+2. [Media playback libraries (MPVKit 1.1.1, LGPL variant)](#2-media-playback-libraries-mpvkit-111-lgpl-variant)
 3. [License texts of the media libraries](#3-license-texts-of-the-media-libraries)
 4. [ArtCNN Shaders (MIT License)](#4-artcnn-shaders-mit-license)
 5. [Subtitle Fonts: Arimo, Inter, Lato, Noto Sans & Open Sans (SIL Open Font License 1.1)](#5-subtitle-fonts-arimo-inter-lato-noto-sans--open-sans-sil-open-font-license-11)
@@ -46,21 +46,21 @@ SOFTWARE.
 
 ---
 
-## 2. Media playback libraries (MPVKit 1.0.0, LGPL variant)
+## 2. Media playback libraries (MPVKit 1.1.1, LGPL variant)
 
-Kastl plays media with libmpv, FFmpeg and further libraries, taken from the prebuilt **LGPL** libraries of the Swift package [mpvkit/MPVKit](https://github.com/mpvkit/MPVKit), version **1.0.0** (no `-GPL` variant is used). Kastl references them through its own package manifest, `Packages/KastlMPVKit` in Kastl’s source code (same download addresses and checksums as MPVKit 1.0.0, without its OpenSSL libraries). The libraries are linked statically into the app.
+Kastl plays media with libmpv, FFmpeg and further libraries from the **LGPL** libraries of the Swift package [mpvkit/MPVKit](https://github.com/mpvkit/MPVKit), version **1.1.1** (no `-GPL` variant is used). Kastl references them through its own package manifest, `Packages/KastlMPVKit` in Kastl’s source code, without MPVKit’s OpenSSL libraries. All libraries except libmpv and the FFmpeg libraries are MPVKit 1.1.1’s prebuilt binaries (same download addresses and checksums). Libmpv and the FFmpeg libraries are **rebuilt by the Kastl project** with MPVKit 1.1.1’s build scripts and settings plus two upstream FFmpeg commits (see FFmpeg below); the recipe is `Tools/mpvkit-lgpl` in Kastl’s source code. The libraries are linked statically into the app.
 
 | Library | Version | License | Source code |
 |---|---|---|---|
-| [MPVKit](#lib-mpvkit) | 1.0.0 | LGPL-3.0 | [source](https://github.com/mpvkit/MPVKit/tree/1.0.0) |
-| [mpv / libmpv](#lib-mpv) | 0.41.0 | LGPL-2.1-or-later | [source](https://github.com/mpv-player/mpv/tree/41f6a645068483470267271e1d09966ca3b9f413) |
-| [FFmpeg](#lib-ffmpeg) | 8.1.2 | LGPL-3.0-or-later | [source](https://github.com/FFmpeg/FFmpeg/tree/38b88335f99e76ed89ff3c93f877fdefce736c13) |
+| [MPVKit](#lib-mpvkit) | 1.1.1 | LGPL-3.0 | [source](https://github.com/mpvkit/MPVKit/tree/1.1.1) |
+| [mpv / libmpv](#lib-mpv) | 0.42.0 | LGPL-2.1-or-later | [source](https://github.com/mpv-player/mpv/tree/b0841e8c4d156b8403dc1876c4cbd9011eb583f3) |
+| [FFmpeg](#lib-ffmpeg) | n9.1 | LGPL-3.0-or-later | [source](https://github.com/FFmpeg/FFmpeg/tree/74e4393595cf2b5857f0da925c4e0dd74ea306e5) |
 | [libass](#lib-libass) | 0.17.5 | ISC | [source](https://github.com/libass/libass/tree/4a05d8127f525943ebf45fdc6497c9e665947f0d) |
 | [FreeType](#lib-freetype) | 2.14.3 | FreeType License (FTL) | [source](https://github.com/freetype/freetype/tree/0a0221a1347e2f1e07c395263540026e9a0aa7c7) |
 | [GNU FriBidi](#lib-fribidi) | 1.0.16 | LGPL-2.1-or-later | [source](https://github.com/fribidi/fribidi/tree/68162babff4f39c4e2dc164a5e825af93bda9983) |
 | [HarfBuzz](#lib-harfbuzz) | 14.2.0 | MIT ("Old MIT") | [source](https://github.com/harfbuzz/harfbuzz/tree/b0ffab42d473eb380ad0fcf42730e0f1868cbc97) |
 | [libunibreak](#lib-libunibreak) | 6.1 | zlib | [source](https://github.com/adah1972/libunibreak/tree/304585d8e2d63187507368d612c3d5fff1486368) |
-| [libplacebo (with glad and fast_float)](#lib-libplacebo) | 7.360.1 | LGPL-2.1-or-later (glad: MIT, fast_float: MIT) | [source](https://github.com/haasn/libplacebo/tree/cee9b076f2c63104ccfd497fa79c39a867293ec4) |
+| [libplacebo (with glad and fast_float)](#lib-libplacebo) | 7.387.0 | LGPL-2.1-or-later (glad: MIT, fast_float: MIT) | [source](https://github.com/haasn/libplacebo/tree/275f7dea27924cdd34ab2e6c20e448b6bc4fab65) |
 | [libdovi (with the Rust standard library and crates)](#lib-libdovi) | 3.3.2 | MIT | [source](https://github.com/quietvoid/dovi_tool/tree/4fd2b2235c9f93582dd4a00e65ee34a07800afd7) |
 | [dav1d](#lib-dav1d) | 1.5.3 | BSD-2-Clause | [source](https://github.com/videolan/dav1d/tree/b546257f770768b2c88258c533da38b91a06f737) |
 | [uavs3d](#lib-uavs3d) | 1.2.1 | BSD-3-Clause | [source](https://github.com/uavs3/uavs3d/tree/0e20d2c291853f196c68922a264bcd8471d75b68) |
@@ -76,24 +76,24 @@ Kastl plays media with libmpv, FFmpeg and further libraries, taken from the preb
 
 The Apple system libraries used by these components (zlib, bzip2, iconv, expat, libxml2, libresolv, libc++) are part of the operating system and not distributed with Kastl.
 
-**Where the source code is:** each row links to the upstream source of the version used; the list of downloaded binaries with their checksums is `Packages/KastlMPVKit/Package.swift`. The build scripts, configuration flags and patches are in [mpvkit/MPVKit 1.0.0](https://github.com/mpvkit/MPVKit/tree/1.0.0) and in the `mpvkit/*-build` repositories at the release tags its `Package.swift` refers to. The corresponding source code of Kastl, including `Packages/KastlMPVKit` and the build instructions, is available on request at the support address in [SUPPORT.md](SUPPORT.md).
+**Where the source code is:** each row links to the upstream source of the version used; the list of downloaded binaries with their checksums is `Packages/KastlMPVKit/Package.swift`. The build scripts, configuration flags and patches are in [mpvkit/MPVKit 1.1.1](https://github.com/mpvkit/MPVKit/tree/1.1.1) and in the `mpvkit/*-build` repositories at the release tags its `Package.swift` refers to. The corresponding source code of Kastl, including `Packages/KastlMPVKit` and the build instructions, is available on request at the support address in [SUPPORT.md](SUPPORT.md).
 
 <a id="lib-mpvkit"></a>
-### MPVKit 1.0.0
+### MPVKit 1.1.1
 
 - **License:** LGPL-3.0
-- **Source:** <https://github.com/mpvkit/MPVKit/tree/1.0.0>
+- **Source:** <https://github.com/mpvkit/MPVKit/tree/1.1.1>
 - **Copyright:** Copyright (c) the MPVKit authors (github.com/mpvkit)
-- Swift package that provides the prebuilt libraries below. Kastl references them (same download addresses and checksums, LGPL variants only, without its OpenSSL libraries) through its own package manifest, Packages/KastlMPVKit in Kastl’s source code, derived from MPVKit’s Package.swift. Its build scripts and the patches applied to mpv are in this repository; the build scripts of the other libraries are in the github.com/mpvkit/*-build repositories at the release tags MPVKit 1.0.0 refers to.
+- Swift package that provides the libraries below. Kastl references them through its own package manifest, Packages/KastlMPVKit in Kastl’s source code, derived from MPVKit’s Package.swift (LGPL variants only, without its OpenSSL libraries). All libraries except libmpv and the FFmpeg libraries are MPVKit 1.1.1’s prebuilt binaries (same download addresses and checksums). Libmpv and the FFmpeg libraries are rebuilt by the Kastl project with MPVKit 1.1.1’s build scripts and settings, plus two upstream FFmpeg commits that only replace the license header of three AArch64 files (see FFmpeg); the recipe is Tools/mpvkit-lgpl in Kastl’s source code. MPVKit’s build scripts and the patches applied to mpv are in the MPVKit repository; the build scripts of the other libraries are in the github.com/mpvkit/*-build repositories at the release tags MPVKit 1.1.1 refers to.
 - **Full license text:** [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3)
 
 <a id="lib-mpv"></a>
-### mpv / libmpv 0.41.0
+### mpv / libmpv 0.42.0
 
 - **License:** LGPL-2.1-or-later
-- **Source:** <https://github.com/mpv-player/mpv/tree/41f6a645068483470267271e1d09966ca3b9f413>
-- **Copyright:** Copyright (c) 2000-2025 mpv/MPlayer/mplayer2 projects
-- Built with -Dgpl=false (GPL-only files excluded) and with the patches in MPVKit 1.0.0 (Sources/BuildScripts/patch/libmpv). Linked with FFmpeg under LGPL version 3.
+- **Source:** <https://github.com/mpv-player/mpv/tree/b0841e8c4d156b8403dc1876c4cbd9011eb583f3>
+- **Copyright:** Copyright (c) 2000-2026 mpv/MPlayer/mplayer2 projects
+- Built with -Dgpl=false (GPL-only files excluded) and with the patches in MPVKit 1.1.1 (Sources/BuildScripts/patch/libmpv); rebuilt by the Kastl project with MPVKit 1.1.1’s build scripts (Tools/mpvkit-lgpl). Linked with FFmpeg under LGPL version 3.
 - **Full license text:** [GNU Lesser General Public License, Version 2.1](#text-lgpl21) – plus the notices below
 
 <details>
@@ -183,12 +183,12 @@ FFmpeg was built as GPL).
 </details>
 
 <a id="lib-ffmpeg"></a>
-### FFmpeg 8.1.2
+### FFmpeg n9.1
 
 - **License:** LGPL-3.0-or-later
-- **Source:** <https://github.com/FFmpeg/FFmpeg/tree/38b88335f99e76ed89ff3c93f877fdefce736c13>
+- **Source:** <https://github.com/FFmpeg/FFmpeg/tree/74e4393595cf2b5857f0da925c4e0dd74ea306e5>, plus the commits <https://github.com/FFmpeg/FFmpeg/commit/2f2d6f21eb194ff127344c3b0d038f5069182cfa> and <https://github.com/FFmpeg/FFmpeg/commit/6fa44faf5d61db3d4bedbf951adcd70cb7f5d0a4>
 - **Copyright:** Copyright (c) 2000-2026 the FFmpeg developers
-- Libraries: libavcodec, libavdevice, libavfilter, libavformat, libavutil, libswresample, libswscale. Configured with --enable-version3, without --enable-gpl and --enable-nonfree. This software is based in part on the work of the Independent JPEG Group.
+- Libraries: libavcodec, libavdevice, libavfilter, libavformat, libavutil, libswresample, libswscale. Configured with --enable-version3, without --enable-gpl and --enable-nonfree. Built from the n9.1 sources plus two upstream commits that only replace the license header of three AArch64 files (before: GPL-2.0-or-later, after: LGPL-2.1-or-later) and change no code: 2f2d6f21eb194ff127344c3b0d038f5069182cfa (libavutil/aarch64/crc.S) and 6fa44faf5d61db3d4bedbf951adcd70cb7f5d0a4 (libavcodec/aarch64/ac3dsp_init_aarch64.c, libavcodec/aarch64/ac3dsp_neon.S). The patches are in Tools/mpvkit-lgpl/patches/FFmpeg in Kastl’s source code. This software is based in part on the work of the Independent JPEG Group.
 - **Full license text:** [GNU Lesser General Public License, Version 3](#text-lgpl3), [GNU General Public License, Version 3 (incorporated by the LGPL version 3)](#text-gpl3) – plus the notices below
 
 <details>
@@ -698,10 +698,10 @@ freely, subject to the following restrictions:
 </details>
 
 <a id="lib-libplacebo"></a>
-### libplacebo (with glad and fast_float) 7.360.1
+### libplacebo (with glad and fast_float) 7.387.0
 
 - **License:** LGPL-2.1-or-later (glad: MIT, fast_float: MIT)
-- **Source:** <https://github.com/haasn/libplacebo/tree/cee9b076f2c63104ccfd497fa79c39a867293ec4>
+- **Source:** <https://github.com/haasn/libplacebo/tree/275f7dea27924cdd34ab2e6c20e448b6bc4fab65>
 - **Copyright:** Copyright (c) Niklas Haas and the libplacebo contributors
 - **Full license text:** [GNU Lesser General Public License, Version 2.1](#text-lgpl21) – plus the notices below
 
