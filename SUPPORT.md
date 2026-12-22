@@ -65,9 +65,11 @@ Also make sure your device and media server are on the same network (or reachabl
 ### 2. iCloud Sync Not Updating Across Devices
 - Ensure all devices are signed into the **same Apple Account** with **iCloud Drive** enabled.
 - Verify that iCloud sync is turned on under **Kastl → Settings → Storage & Backup**.
-- **Passwords and playlist addresses are not part of iCloud sync.** This includes API keys, account sign-ins, and M3U playlist and guide addresses. Either turn on **Sync passwords and keys with iCloud Keychain** on your Macs, iPhones, and iPads (off by default), enter them again on the new device, or move a configuration file exported with **Include credentials (unencrypted)** and delete the file afterwards.
+- **New device:** With iCloud sync on, a new installation sets itself up from iCloud on its own, without asking. This can take a few minutes; Home says while the setup is still on its way. If a source is missing its sign-in, Home names it: open **Sources** and select **Reconnect**.
+- **Passwords and playlist addresses are not part of iCloud sync.** This includes account sign-ins, Trakt and Simkl keys, and M3U playlist and guide addresses. (Your TMDB and OMDb keys are part of iCloud sync.) The others reach your other Macs, iPhones, and iPads through **Sync passwords and keys with iCloud Keychain**: from build 49 on it is on by default (check that it was not turned off; on earlier builds turn it on), and iCloud Keychain has to be on for your Apple Account on each device. Apple TV does not use it: enter them there, or move a configuration file exported with **Include credentials (unencrypted)** and delete the file afterwards.
 - **"The playlist address isn't on this device":** Edit the source under **Settings → Sources** and enter the address again.
-- **After an update:** Credentials that were synced before stay in iCloud Keychain and remain usable. To keep receiving changes between devices, turn the iCloud Keychain switch on.
+- **After an update:** Credentials that were synced before stay in iCloud Keychain and remain usable. From build 49 on the iCloud Keychain switch is on unless you had turned it off; open Kastl once on a device that already has your passwords so they reach the others.
+- **Trakt and Simkl:** With iCloud Keychain on, your devices share the sign-in, so signing out on one device signs you out on the others that use it.
 
 ### 3. Apple TV Configuration & Backup Transfer
 Typing long URLs or playlist details on Apple TV is tedious, so Kastl includes a local-network transfer tool:
