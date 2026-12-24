@@ -13,7 +13,7 @@ Need help with **Kastl** on macOS, iOS, iPadOS, or tvOS? You're in the right pla
 
 When reporting an issue, please include:
 1. Your device and OS version (e.g., macOS 15, iOS 18, tvOS 18)
-2. Your Kastl version and build number (found in **Settings → Storage & Backup**)
+2. Your Kastl version and build number (found in **Settings → Help & Info**)
 3. Source type (Plex, Jellyfin, Emby, WebDAV, M3U, or Xtream Codes)
 4. Playback engine used (AVPlayer or mpv)
 5. Steps to reproduce the issue (please do **not** share passwords, API keys, or private stream URLs)
@@ -48,7 +48,7 @@ On first launch, tap **Play a Sample Video** on the Home welcome screen. Kastl p
 ### Optional Metadata & Watch History Services
 - Configure **TMDB** (posters, descriptions, cast, trailers) or **OMDb** (ratings) under **Settings → Metadata** (called **Accounts & Metadata** when a Trakt or Simkl key is available).
 - **Trakt** and **Simkl** sync your watch history and scrobble playback. They appear only when a corresponding key is available.
-- **IntroDB** intro/credits times are off by default; turn them on under **Settings → Player → IntroDB**.
+- **IntroDB** intro/credits times are off by default; turn them on under **Settings → Player → Advanced → IntroDB**.
 
 ---
 
@@ -64,7 +64,7 @@ Also make sure your device and media server are on the same network (or reachabl
 
 ### 2. iCloud Sync Not Updating Across Devices
 - Ensure all devices are signed into the **same Apple Account** with **iCloud Drive** enabled.
-- Verify that iCloud sync is turned on under **Kastl → Settings → Storage & Backup**.
+- Verify that iCloud sync is turned on under **Kastl → Settings → iCloud & Transfer**.
 - **New device:** With iCloud sync on, a new installation sets itself up from iCloud on its own, without asking. This can take a few minutes; Home says while the setup is still on its way. If a source is missing its sign-in, Home names it: open **Sources** and select **Reconnect**.
 - **Passwords and playlist addresses are not part of iCloud sync.** This includes account sign-ins, Trakt and Simkl keys, and M3U playlist and guide addresses. (Your TMDB and OMDb keys are part of iCloud sync.) The others reach your other Macs, iPhones, and iPads through **Sync passwords and keys with iCloud Keychain**: from build 49 on it is on by default (check that it was not turned off; on earlier builds turn it on), and iCloud Keychain has to be on for your Apple Account on each device. Apple TV does not use it: enter them there, or move a configuration file exported with **Include credentials (unencrypted)** and delete the file afterwards.
 - **"The playlist address isn't on this device":** Edit the source under **Settings → Sources** and enter the address again.
@@ -73,14 +73,14 @@ Also make sure your device and media server are on the same network (or reachabl
 
 ### 3. Apple TV Configuration & Backup Transfer
 Typing long URLs or playlist details on Apple TV is tedious, so Kastl includes a local-network transfer tool:
-1. On Apple TV, go to **Settings → Storage & Backup → Receive from iPhone or computer**.
+1. On Apple TV, go to **Settings → iCloud & Transfer → Receive from iPhone or computer**.
 2. Keep this screen open—Apple TV displays a local URL and a **6-digit PIN**.
 3. On an iPhone, iPad, or computer connected to the **same Wi-Fi/LAN**, open the URL in a browser, enter the 6-digit PIN, and upload your backup file.
 4. For security, after 5 wrong codes a new 6-digit code is generated, and after 3 used-up codes (15 failed attempts) receiving ends. The local server also shuts down as soon as you leave the screen. The transfer is not encrypted, so use it only on a network you trust, especially for a file that includes credentials.
 
 ### 4. Switching Playback Engines (AVPlayer / mpv) & Subtitles / Audio
 Kastl supports multiple playback engines so you get the best compatibility and HDR rendering:
-- **Separate defaults:** Configure preferred engines separately for **Movies & Series** and **Live TV / IPTV** in **Settings → Player**.
+- **Separate defaults:** Choose the engine for **Movies & series** under **Settings → Player** and the **Player** for Live TV / IPTV under **Settings → Channels & Guide**.
 - **Automatic fallback:** If AVPlayer cannot open a container or codec (such as MKV, DTS, or certain live IPTV streams), Kastl falls back to **mpv** automatically.
 - **On-the-fly switching:** During playback, use the engine row in the player panel; on a Mac you can also press **⌘E** to toggle between AVPlayer and mpv.
 - **Earlier versions:** KSPlayer is no longer included. If it was selected before, Kastl uses mpv instead.

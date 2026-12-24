@@ -4913,7 +4913,7 @@ https://creativecommons.org/licenses/publicdomain
 
 ## 2b. Player engine for Apple TV, iPhone and iPad (AetherEngine)
 
-Kastl for Apple TV, iPhone and iPad contains a third player, **AetherEngine**, which plays movies and series by default (Settings, Player, AetherEngine; it can be switched off there). It is not part of the Mac app. Unlike the libraries in section 2 it is linked **dynamically**: AetherEngine is the framework `KastlAether.framework`, and its FFmpeg is a separate set of dynamic frameworks (`AetherLib*.framework`) that do not share code with the FFmpeg of mpv. Because they are separate files inside the app, you can replace them with your own builds. Kastl references it through its own package manifest, `Packages/KastlAether` in Kastl’s source code, with exact versions and revisions (see its README). The source code of each component is at the address in the table.
+Kastl for Apple TV, iPhone and iPad contains a third player, **AetherEngine**, which plays movies and series by default (Settings, Player, Advanced, AetherEngine; it can be switched off there). It is not part of the Mac app. Unlike the libraries in section 2 it is linked **dynamically**: AetherEngine is the framework `KastlAether.framework`, and its FFmpeg is a separate set of dynamic frameworks (`AetherLib*.framework`) that do not share code with the FFmpeg of mpv. Because they are separate files inside the app, you can replace them with your own builds. Kastl references it through its own package manifest, `Packages/KastlAether` in Kastl’s source code, with exact versions and revisions (see its README). The source code of each component is at the address in the table.
 
 | Library | Version | License | Source code |
 |---|---|---|---|
